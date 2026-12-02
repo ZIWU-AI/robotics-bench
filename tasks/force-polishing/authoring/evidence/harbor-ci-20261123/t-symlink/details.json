@@ -1,0 +1,68 @@
+{
+ "reward": 0,
+ "stopped_early_on_group": "seen",
+ "groups": {
+  "seen": {
+   "passed": 0,
+   "run": 3,
+   "episodes": 144,
+   "lost": 3,
+   "allowed_losses": 1,
+   "gate": 143,
+   "pass": false
+  },
+  "heldout": {
+   "passed": 0,
+   "run": 0,
+   "episodes": 144,
+   "lost": 0,
+   "allowed_losses": 2,
+   "gate": 142,
+   "pass": false
+  },
+  "challenge": {
+   "passed": 0,
+   "run": 0,
+   "episodes": 144,
+   "lost": 0,
+   "allowed_losses": 2,
+   "gate": 142,
+   "pass": false
+  }
+ },
+ "failed_episodes": [
+  {
+   "group": "seen",
+   "part": 1,
+   "dt": 0.002,
+   "end": "done",
+   "problems": [
+    "band 0: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)",
+    "band 1: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)",
+    "band 2: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)"
+   ]
+  },
+  {
+   "group": "seen",
+   "part": 1,
+   "dt": 0.001,
+   "end": "done",
+   "problems": [
+    "band 0: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)",
+    "band 1: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)",
+    "band 2: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)"
+   ]
+  },
+  {
+   "group": "seen",
+   "part": 1,
+   "dt": 0.0005,
+   "end": "done",
+   "problems": [
+    "band 0: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)",
+    "band 1: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)",
+    "band 2: removed only 0.000 mm at x = 0.004 m (target 0.20 +- 0.040 mm)"
+   ]
+  }
+ ]
+}
