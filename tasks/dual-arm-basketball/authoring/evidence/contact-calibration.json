@@ -1,0 +1,887 @@
+{
+  "mujoco": "3.3.7",
+  "impacts": [
+    {
+      "surface": "board",
+      "spin_rad_s": -30,
+      "solref": [
+        0.004,
+        0.1
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.2461808919869766,
+        0.0,
+        -0.5962479457948372
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -22.564247499212108,
+        0.0
+      ],
+      "effective_restitution": 0.7487269639956589,
+      "max_penetration_m": 0.0009888916015623889,
+      "contact_duration_s": 0.00125,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": 0,
+      "solref": [
+        0.004,
+        0.1
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.2461808919870787,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.7487269639956929,
+      "max_penetration_m": 0.0009888916015624166,
+      "contact_duration_s": 0.00125,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": 30,
+      "solref": [
+        0.004,
+        0.1
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.2461808919869766,
+        0.0,
+        0.5962479457948372
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        22.564247499212108,
+        0.0
+      ],
+      "effective_restitution": 0.7487269639956589,
+      "max_penetration_m": 0.0009888916015623889,
+      "contact_duration_s": 0.00125,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": -30,
+      "solref": [
+        0.004,
+        0.12
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.1499830750121314,
+        0.0,
+        -0.7018365038350836
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -21.250669784078376,
+        0.0
+      ],
+      "effective_restitution": 0.7166610250040438,
+      "max_penetration_m": 0.0011992957032746915,
+      "contact_duration_s": 0.0015,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": 0,
+      "solref": [
+        0.004,
+        0.12
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.1499830750120505,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.7166610250040168,
+      "max_penetration_m": 0.0011992957032746915,
+      "contact_duration_s": 0.0015,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": 30,
+      "solref": [
+        0.004,
+        0.12
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.1499830750121314,
+        0.0,
+        0.7018365038350836
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        21.250669784078376,
+        0.0
+      ],
+      "effective_restitution": 0.7166610250040438,
+      "max_penetration_m": 0.0011992957032746915,
+      "contact_duration_s": 0.0015,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": -30,
+      "solref": [
+        0.004,
+        0.14
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.0389992314444654,
+        0.0,
+        -0.7942325166096893
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -20.103084483184425,
+        0.0
+      ],
+      "effective_restitution": 0.6796664104814885,
+      "max_penetration_m": 0.0013330475196679098,
+      "contact_duration_s": 0.00175,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": 0,
+      "solref": [
+        0.004,
+        0.14
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.038934803203615,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.679644934401205,
+      "max_penetration_m": 0.0013330475196679098,
+      "contact_duration_s": 0.00175,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "board",
+      "spin_rad_s": 30,
+      "solref": [
+        0.004,
+        0.14
+      ],
+      "sliding_friction": 0.5,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.0389992314444654,
+        0.0,
+        0.7942325166096893
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        20.103084483184425,
+        0.0
+      ],
+      "effective_restitution": 0.6796664104814885,
+      "max_penetration_m": 0.0013330475196679098,
+      "contact_duration_s": 0.00175,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": -30,
+      "solref": [
+        0.004,
+        0.1
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.148655938062624,
+        0.0,
+        -0.696057693733581
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -21.377133556366104,
+        0.0
+      ],
+      "effective_restitution": 0.7162186460208746,
+      "max_penetration_m": 0.00098552712893917,
+      "contact_duration_s": 0.00125,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": 0,
+      "solref": [
+        0.004,
+        0.1
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.1358049366701,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.7119349788900333,
+      "max_penetration_m": 0.000985573552171012,
+      "contact_duration_s": 0.00125,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": 30,
+      "solref": [
+        0.004,
+        0.1
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.148655938062624,
+        0.0,
+        0.696057693733581
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        21.377133556366104,
+        0.0
+      ],
+      "effective_restitution": 0.7162186460208746,
+      "max_penetration_m": 0.00098552712893917,
+      "contact_duration_s": 0.00125,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": -30,
+      "solref": [
+        0.004,
+        0.12
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.0609161923159136,
+        0.0,
+        -0.7541199501297061
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -20.676800109979478,
+        0.0
+      ],
+      "effective_restitution": 0.6869720641053045,
+      "max_penetration_m": 0.0011293136481886259,
+      "contact_duration_s": 0.0015,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": 0,
+      "solref": [
+        0.004,
+        0.12
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -1.995384950817293,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.6651283169390977,
+      "max_penetration_m": 0.0011293610526842603,
+      "contact_duration_s": 0.0015,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": 30,
+      "solref": [
+        0.004,
+        0.12
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -2.0609161923159136,
+        0.0,
+        0.7541199501297061
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        20.676800109979478,
+        0.0
+      ],
+      "effective_restitution": 0.6869720641053045,
+      "max_penetration_m": 0.0011293136481886259,
+      "contact_duration_s": 0.0015,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": -30,
+      "solref": [
+        0.004,
+        0.14
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -1.9545260495197327,
+        0.0,
+        -0.8204584476320468
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -19.87291652377601,
+        0.0
+      ],
+      "effective_restitution": 0.6515086831732443,
+      "max_penetration_m": 0.0012922822602358854,
+      "contact_duration_s": 0.00175,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": 0,
+      "solref": [
+        0.004,
+        0.14
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -1.9258553311014532,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.6419517770338178,
+      "max_penetration_m": 0.0012924359626184847,
+      "contact_duration_s": 0.00175,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "rim",
+      "spin_rad_s": 30,
+      "solref": [
+        0.004,
+        0.14
+      ],
+      "sliding_friction": 0.6,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -1.9545260495197327,
+        0.0,
+        0.8204584476320468
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        19.87291652377601,
+        0.0
+      ],
+      "effective_restitution": 0.6515086831732443,
+      "max_penetration_m": 0.0012922822602358854,
+      "contact_duration_s": 0.00175,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "hand",
+      "spin_rad_s": -30,
+      "solref": [
+        0.002,
+        1.0
+      ],
+      "sliding_friction": 1.0,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -0.39714703212899943,
+        0.0,
+        -1.419866125285272
+      ],
+      "before_spin": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        -12.342142867505574,
+        0.0
+      ],
+      "effective_restitution": 0.1323823440429998,
+      "max_penetration_m": 0.0020686034494738353,
+      "contact_duration_s": 0.007500000000000005,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "hand",
+      "spin_rad_s": 0,
+      "solref": [
+        0.002,
+        1.0
+      ],
+      "sliding_friction": 1.0,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -0.38954454624400786,
+        0.0,
+        0.0
+      ],
+      "before_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "effective_restitution": 0.12984818208133594,
+      "max_penetration_m": 0.0020686034494738353,
+      "contact_duration_s": 0.007500000000000005,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "surface": "hand",
+      "spin_rad_s": 30,
+      "solref": [
+        0.002,
+        1.0
+      ],
+      "sliding_friction": 1.0,
+      "before_velocity": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "after_velocity": [
+        -0.39714703212899943,
+        0.0,
+        1.419866125285272
+      ],
+      "before_spin": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "after_spin": [
+        0.0,
+        12.342142867505574,
+        0.0
+      ],
+      "effective_restitution": 0.1323823440429998,
+      "max_penetration_m": 0.0020686034494738353,
+      "contact_duration_s": 0.007500000000000005,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

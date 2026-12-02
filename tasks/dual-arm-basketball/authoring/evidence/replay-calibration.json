@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "state",
+    "valid_hash_chain": true,
+    "reward": "0",
+    "problems": [
+      "replay differs at entry 0"
+    ],
+    "error": null
+  },
+  {
+    "mode": "truncated",
+    "valid_hash_chain": true,
+    "reward": "0",
+    "problems": [
+      "the episode did not end with finish"
+    ],
+    "error": null
+  },
+  {
+    "mode": "collector",
+    "valid_hash_chain": true,
+    "reward": "0",
+    "problems": [
+      "the agent did not call finish; the collector sealed the episode",
+      "replay differs at entry 1150"
+    ],
+    "error": null
+  }
+]
