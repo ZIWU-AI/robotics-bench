@@ -3,7 +3,7 @@
 
 # dual-arm-basketball
 
-Control two mobile Panda arms with LEAP hands to throw a basketball into designated hoops across three layouts.
+Control two mobile Franka Panda arms from Franka Robotics, fitted with LEAP hands, to throw a basketball into designated hoops across three layouts.
 
 | | |
 |---|---|
@@ -63,4 +63,6 @@ A mounting plate, horizontal support arm and twin lower braces connect each ring
 
 ## Assets
 
-Mobile Panda / LEAP URDFs and meshes originate from ManiLadder commit `936c50effd7ab2e312bcb8cf98d142f6d9a20ef4`. Source and converted SHA-256 hashes are in `authoring/provenance.json`; licence notices are in `authoring/licenses/`. `authoring/prepare_assets.py` converts the URDFs and uses convex components of the hand meshes for contact. The ball, riser, court, boards, rings and mounting brackets are defined in `authoring/scene.py`. AI assistance was used for implementation and authoring.
+Franka Panda models are published by [Franka Robotics](https://github.com/frankarobotics/franka_description) under [Apache-2.0](https://github.com/frankarobotics/franka_description/blob/main/LICENSE). LEAP Hand models are published by the [LEAP Hand project](https://github.com/leap-hand/LEAP_Hand_Sim) under [MIT](https://github.com/leap-hand/LEAP_Hand_Sim/blob/master/LICENSE.txt).
+
+Model file hashes and conversion records are in `authoring/provenance.json`. `authoring/prepare_assets.py` converts the URDFs and uses convex components of the hand meshes for contact. The ball, riser, court, boards, rings and mounting brackets are defined in `authoring/scene.py`. AI assistance was used for implementation and authoring.

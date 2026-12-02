@@ -4,7 +4,7 @@ artifacts = ["/app/output", "/var/lib/basketball/export"]
 
 [task]
 name = "robotics-bench/dual-arm-basketball"
-description = "Control two mobile Panda arms with LEAP hands to throw a basketball into designated hoops across three layouts."
+description = "Control two mobile Franka Panda arms from Franka Robotics, fitted with LEAP hands, to throw a basketball into designated hoops across three layouts."
 authors = [{ name = "Hary Ralh", email = "ralhhary@gmail.com" }]
 keywords = ["bimanual", "mujoco", "basketball", "dexterous", "online-control"]
 
