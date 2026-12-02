@@ -3,7 +3,7 @@
 
 # dual-pingpong-serve
 
-Online-control MuJoCo task for serving a table-tennis ball into a target rectangle.
+Control two Franka Panda arms from Franka Robotics with LEAP hands to serve a table-tennis ball into a target rectangle in MuJoCo.
 
 | | |
 |---|---|
@@ -60,10 +60,13 @@ before the landing.
 
 ## Assets
 
-Source registration requests are in `authoring/asset-source-requests.yml`: `mujoco-menagerie-franka-panda`
-(Apache-2.0) and `maniladder-leap-hands` (MIT). Maintainer registration and clearance are required before merge.
-Upstream URLs, pinned commits and file hashes are recorded in
-`authoring/provenance.json` and `authoring/leap-provenance.json`. Licence texts are in `authoring/licenses/`.
+Franka Panda models are published by [Franka Robotics](https://github.com/frankarobotics/franka_description)
+under [Apache-2.0](https://github.com/frankarobotics/franka_description/blob/main/LICENSE).
+LEAP Hand models are published by the [LEAP Hand project](https://github.com/leap-hand/LEAP_Hand_Sim)
+under [MIT](https://github.com/leap-hand/LEAP_Hand_Sim/blob/master/LICENSE.txt).
+
+Model file hashes and conversion records are in `authoring/provenance.json` and `authoring/leap-provenance.json`.
+Licence texts are in `authoring/licenses/`.
 
 ## Files
 

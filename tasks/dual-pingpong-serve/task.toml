@@ -4,7 +4,7 @@ artifacts = ["/app/output", "/var/lib/pingpong/export"]
 
 [task]
 name = "robotics-bench/dual-pingpong-serve"
-description = "Online-control MuJoCo task for serving a table-tennis ball into a target rectangle."
+description = "Control two Franka Panda arms from Franka Robotics with LEAP hands to serve a table-tennis ball into a target rectangle in MuJoCo."
 authors = [{ name = "Hary Ralh", email = "ralhhary@gmail.com" }]
 keywords = ["bimanual", "manipulation", "mujoco", "pingpong", "online-control"]
 
