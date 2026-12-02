@@ -1,0 +1,84 @@
+{
+ "reference": {
+  "seen": {
+   "episodes": 144,
+   "depth_min_mm": 0.1742,
+   "depth_max_mm": 0.2187,
+   "max_force_n": 24.522,
+   "max_compression_mm": 12.2611,
+   "max_finish_over_takt": 0.828,
+   "max_floor_stress_ratio": 0.0,
+   "max_fixture_sink_um": 0.0,
+   "max_controller_s": 1.76,
+   "max_offband_mm": 0.0,
+   "max_call_s": 0.792
+  },
+  "heldout": {
+   "episodes": 144,
+   "depth_min_mm": 0.1704,
+   "depth_max_mm": 0.2274,
+   "max_force_n": 24.447,
+   "max_compression_mm": 12.2233,
+   "max_finish_over_takt": 0.963,
+   "max_floor_stress_ratio": 0.0,
+   "max_fixture_sink_um": 29.6,
+   "max_controller_s": 2.83,
+   "max_offband_mm": 0.0,
+   "max_call_s": 0.822
+  },
+  "challenge": {
+   "episodes": 144,
+   "depth_min_mm": 0.1689,
+   "depth_max_mm": 0.2315,
+   "max_force_n": 24.286,
+   "max_compression_mm": 12.1431,
+   "max_finish_over_takt": 0.954,
+   "max_floor_stress_ratio": 0.8401,
+   "max_fixture_sink_um": 12.69,
+   "max_controller_s": 2.67,
+   "max_offband_mm": 0.0,
+   "max_call_s": 0.278
+  }
+ },
+ "alternative": {
+  "seen": {
+   "episodes": 144,
+   "depth_min_mm": 0.1845,
+   "depth_max_mm": 0.2141,
+   "max_force_n": 26.07,
+   "max_compression_mm": 13.0352,
+   "max_finish_over_takt": 0.656,
+   "max_floor_stress_ratio": 0.0,
+   "max_fixture_sink_um": 0.0,
+   "max_controller_s": 1.52,
+   "max_offband_mm": 0.0,
+   "max_call_s": 0.042
+  },
+  "heldout": {
+   "episodes": 144,
+   "depth_min_mm": 0.18,
+   "depth_max_mm": 0.21,
+   "max_force_n": 26.077,
+   "max_compression_mm": 13.0385,
+   "max_finish_over_takt": 0.718,
+   "max_floor_stress_ratio": 0.0,
+   "max_fixture_sink_um": 41.43,
+   "max_controller_s": 2.73,
+   "max_offband_mm": 0.0,
+   "max_call_s": 0.037
+  },
+  "challenge": {
+   "episodes": 144,
+   "depth_min_mm": 0.1688,
+   "depth_max_mm": 0.2121,
+   "max_force_n": 26.091,
+   "max_compression_mm": 13.0456,
+   "max_finish_over_takt": 0.756,
+   "max_floor_stress_ratio": 0.7396,
+   "max_fixture_sink_um": 19.31,
+   "max_controller_s": 2.11,
+   "max_offband_mm": 0.0,
+   "max_call_s": 0.049
+  }
+ }
+}

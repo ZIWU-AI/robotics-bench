@@ -1,0 +1,66 @@
+{
+ "about": "Station specification, laws, interfaces and grading of the metal finishing station. Units: m, N, s, Pa. z is up.",
+ "station": {
+  "part": "a metal plate (drawing.plate: length L along x, width W along y, base at z = base_z, body thickness) on a fixture; drawing.cad gives the top surface h(x) above the base: h = 0.010 + crown (1 - ((x - L/2)/(L/2))^2) + slope x; the real surface also has a small unpublished waviness (< 0.1 mm)",
+  "gantry_head": {"v_max_m_s_per_axis": 0.10, "a_max_m_s2_per_axis": 1.0,
+                  "tracking": "per axis the head moves toward the target with the velocity that would stop it exactly at the target at a_max, limited to v_max, its velocity changing by at most a_max per unit time; it lags a moving target",
+                  "workspace_m": [[-0.10, 0.30], [-0.05, 0.15], [0.05, 0.25]]},
+  "flange": {"spring_n_per_m": 2000.0, "stroke_m": 0.015, "force_limit_n": 30.0,
+             "geometry": "with the head at height z_h and the flange compressed by c the ball's lowest point is at z_h - 0.020 + c; the ball presses on the part with F = 2000 c"},
+  "tool": {"ball_radius_m": 0.010, "contact_modulus_pa": 5.0e6, "spindle_surface_speed_m_s": 4.0},
+  "control_period_s": 0.010,
+  "physics_steps_s": [0.002, 0.001, 0.0005]
+ },
+ "laws": {
+  "contact_patch": "a = (3 F R / (4 E*))^(1/3), p(r) = p0 sqrt(1 - r^2/a^2), p0 = 3 F / (2 pi a^2); where part of the patch lies beyond the plate edge the force is carried by the part on the plate, so p rises by the ratio of the full to the remaining patch area",
+  "removal": "while the spindle runs, every point under the ball loses height dh = k_s exp(-V/V_w) p(r) v_s dt, integrated once per control period with the period's mean flange force at the ball centre; V is the volume removed so far in the job, V_w the tool's wear volume (3-6 cm^3, not published)",
+  "station_preston": "k_s = kappa_R * k_c * xi: k_c is the material's bench coupon coefficient (instance coupon: one straight pass with this ball on a flat coupon at the given force and feed, new tool, centre-line depth = k_c v_s 3F / (4 a v)); kappa_R is a station constant, the same for every part, in 1.2-1.6 (value not published); xi is a per-part factor in 0.9-1.1 (not published)",
+  "fixture": "rigid fixture: the part does not move. elastomer-pad fixture: the part sinks by u = F/k0 + u_c, du_c/dt = (F/k_c - u_c)/tau (standard linear solid), F being the force with which the ball presses on the part (0 when it does not touch); k0, k_c and tau lie in the ranges given in the instance's fixture field; their values for the part are not published",
+  "pocket_floors": "drawing.pockets are milled cavities under the top surface: inside a pocket outline the material under the top surface is a floor of thickness floor_t_m, rising to the body thickness across the fillet (cosine transition over fillet_m measured from the pocket outline inward); when the ball presses with force F at a point where the floor's current thickness is t (drawing thickness minus the depth already removed there) and the pocket is w = y1 - y0 wide, the floor's bending stress is sigma = 3 (1 + nu) F / (2 pi t^2) (ln(w / (2a)) + 1) (Roark, clamped plate, load over the contact radius a); if sigma exceeds the material's yield strength in any control period the floor takes a permanent set",
+  "sensor_contact": "tool_bottom_z is the height of the lowest point of a rigid ball of radius R resting on the current surface under the head (geometric contact on the part's 1 mm height grid), including the fixture sink"
+ },
+ "sensors": {
+  "t": "obs.t: the simulated time of the observation (s)",
+  "head": "obs.head: the head's actual [x, y, z]",
+  "spindle": "obs.spindle: whether the spindle is running",
+  "flange": "obs.flange_compression_m and obs.force_n (= 2000 x compression): displacement sensor, first-order low-pass 0.02 s, white noise 5 um",
+  "tool_bottom_z": "see laws.sensor_contact; white noise 5 um; null when the flange is not compressed"
+ },
+ "instance": {
+  "fields": "drawing {plate {length, width, base_z, thickness_m}, cad, bands_y, pockets: a list of objects {\"x0\", \"x1\", \"y0\", \"y1\", \"floor_t_m\", \"fillet_m\"} (m), possibly empty}, material {name, E_pa, nu, sigma_y_pa}, coupon {force_n, feed_m_s, depth_m}, fixture {class rigid | elastomer-pad with k0_n_per_m, kc_n_per_m, tau_s ranges}, target_depth_m, tolerance_m, takt_s, start_head, grid_shape, hfield_top (m: the height scale of the simulated height field; surface heights are below it); the public instance files also carry an id",
+  "pocket_example": {"x0": 0.0437, "x1": 0.0897, "y0": 0.0062, "y1": 0.027, "floor_t_m": 0.000625, "fillet_m": 0.002},
+  "coupon_scatter": "the coupon reading carries about 2 % reading scatter",
+  "takt": "line takt: takt_s = ceil(5 + 1.2 (sum over bands of [L / v24 + floor term + 8 + 40 L])) + 4 on elastomer-pad fixtures, where v24 is the feed of a one-pass 0.2 mm job at 24 N with k = 0.85 x 1.4 x k_c, and the floor term adds, for each pocket under the band, its length times (1/v_f - 1/v24), v_f being that feed at 0.9 of the floor's yield-limited force at 0.24 mm below its drawing thickness",
+  "public": "/app/instances/<id>.json: 12 parts of the seen group"
+ },
+ "controller": {
+  "module": "/app/controller.py defining class Controller with __init__(self, info) and step(self, obs); info = the instance fields plus info['station'] (see info_station)",
+  "info_station": "info['station'] = {control_dt_s, physics_dt_s (this episode's), tool {ball_radius_m, contact_modulus_pa, spindle_surface_speed_m_s}, flange {spring_n_per_m, stroke_m, force_limit_n}, head {v_max_m_s, a_max_m_s2 (per axis), workspace_m}, sensors {compression_lowpass_s, compression_noise_m, tool_bottom_z_noise_m}, station_ratios {kappa_R_range}, grading {depth_window_half_m, edge_exclusion_m}, budget {controller_s, step_timeout_s, init_timeout_s}}; the values are those of station above (gantry_head = head, control_period_s = control_dt_s)",
+  "action": "a JSON object of plain JSON types, {'target': [x, y, z], 'spindle': true|false}, on one line of at most 64 kB; omit target to hold; spindle defaults to false; targets are clipped to station.head.workspace_m; {'done': true} ends the job (the spindle must already be off; the done reply itself is not executed); spindle and done must be true or false; exactly one reply per message (a reply sent before the request fails the episode)",
+  "sandbox": "unprivileged child process (its own user id, not shared with any episode running at the same time; directories only it can open) under a kernel seccomp filter: no network or sockets, no new processes or programs, no new executable mappings (numpy with linalg, fft and random, mujoco and the standard library's extension modules are loaded before the controller), no memfd, message IPC, file locks, inotify or keyrings; an audit hook refuses the same at the Python level; it cannot write anywhere another episode can read, but low-bandwidth channels between the two episodes running at the same time (process metadata, timing) are not closed; between its replies the process is stopped; it runs with at most 4 processes or threads, cannot change file modes, extended attributes or its CPU affinity; /opt/venv/bin/python with numpy and mujoco; 2 GB of address space, 60 s of CPU time including the set-up, files of at most 16 MB, and at most 64 MB in 1000 files in its scratch directory (checked during and after the episode; more fails the episode); __init__ 10 s, each step 2 s, all calls of one episode 10 s of wall time (the set-up is not counted); the other .py files of /app (regular files; at most 64 files and 5 MB in all, otherwise the submission scores 0) are copied next to it; do not put symbolic links to absolute paths or special files in /app",
+  "episode_end": "done returned, an invalid action, a controller error or time-out, or the takt: the last step call is at t = takt_s, and a job not done by then fails"
+ },
+ "probe": {
+  "command": "/app/probe --instance <id> [--dt-ms 2|1|0.5] [--controller /app/controller.py]; /app/probe --budget",
+  "what": "uploads the controller and the other .py files of its directory to the station service, runs it for one episode on public instance <id> at the station (private values included) and returns every observation and action and the end reason; no verdict and no depths",
+  "quota": "6 probes in all, at most 2 per public instance"
+ },
+ "grading": {
+  "depth": "for each band, the removed depth along its centre line (the 1 mm grid row nearest the band's y) is graded at every 1 mm grid x from 4 mm to L - 4 mm as the mean of the five 1 mm grid values from x - 2 mm to x + 2 mm; this mean must be within target_depth_m +- tolerance_m (0.20 +- 0.04 mm)",
+  "episode": [
+   "the controller ended the job (done) at or before takt_s with the spindle off and every action valid",
+   "no pocket floor took a permanent set",
+   "the flange compression stayed below 14.99 mm (the end of its 15 mm stroke) and the flange force never exceeded 30 N",
+   "every band meets the depth condition",
+   "farther than 8 mm from every band centre line no point lost more than 0.24 mm"
+  ],
+  "groups": {
+   "seen": "parts of the public families (uniform aluminium-alloy and steel plates on a rigid fixture)",
+   "heldout": "part families absent from the public set",
+   "challenge": "parts whose drawings carry features that no public part has"
+  },
+  "hidden_set": "48 parts per group, each at physics steps 2, 1 and 0.5 ms: 144 episodes per group",
+  "gates": {"seen": 143, "heldout": 142, "challenge": 142},
+  "reward": "1 only if every group meets its gate. Each group may lose (episodes - gate) episodes; as soon as one group has lost more, the reward is 0 and the verifier stops without running the remaining episodes (the reward does not depend on the order in which episodes run)"
+ }
+}

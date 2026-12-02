@@ -1,0 +1,49 @@
+{
+ "id": "pub_05",
+ "drawing": {
+  "plate": {
+   "length": 0.2,
+   "width": 0.09,
+   "base_z": 0.05,
+   "thickness_m": 0.008
+  },
+  "cad": {
+   "crown_m": 0.00185,
+   "slope": 0.0072,
+   "law": "h(x) = 0.010 + crown * (1 - ((x - L/2) / (L/2))^2) + slope * x  (m above the plate base)"
+  },
+  "bands_y": [
+   0.015,
+   0.045,
+   0.075
+  ],
+  "pockets": []
+ },
+ "material": {
+  "name": "steel 1045",
+  "E_pa": 205000000000.0,
+  "nu": 0.29,
+  "sigma_y_pa": 450000000.0
+ },
+ "coupon": {
+  "force_n": 10.0,
+  "feed_m_s": 0.02,
+  "depth_m": 5.315e-05
+ },
+ "fixture": {
+  "class": "rigid"
+ },
+ "target_depth_m": 0.0002,
+ "tolerance_m": 4e-05,
+ "start_head": [
+  -0.03,
+  0.045,
+  0.1
+ ],
+ "grid_shape": [
+  201,
+  91
+ ],
+ "hfield_top": 0.03,
+ "takt_s": 127
+}
