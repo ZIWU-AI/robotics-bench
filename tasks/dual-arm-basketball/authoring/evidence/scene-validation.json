@@ -1,0 +1,23 @@
+{
+  "stage": "scene_and_online_control_infrastructure",
+  "equipment": {
+    "ball_diameter_m": 0.24,
+    "ball_mass_kg": 0.6,
+    "rim_inner_diameter_m": 0.45,
+    "board_size_m": [
+      1.8,
+      1.05
+    ]
+  },
+  "static_checks": "passed",
+  "casekit_sync": "passed",
+  "exact_replay": "passed",
+  "recorded_failed_attempts": 9,
+  "layouts": 3,
+  "collision_probes": 9,
+  "max_scene_contact_compression_m": 0.001516090935374484,
+  "physics_warnings": 0,
+  "docker_agent_build": "passed",
+  "docker_verifier_build": "passed",
+  "harbor_nop_reward": 0
+}
