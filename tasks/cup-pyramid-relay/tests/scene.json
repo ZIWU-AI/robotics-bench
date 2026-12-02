@@ -1,0 +1,21 @@
+{
+  "task": "cup-pyramid-relay",
+  "layout": "six ordinary tapered paper cups in a straight row",
+  "route": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "budgets": {
+    "actions": 400,
+    "observations": 200
+  },
+  "physics": {
+    "timestep_s": 0.001,
+    "cups": 6,
+    "ball_radius_m": 0.02
+  }
+}
