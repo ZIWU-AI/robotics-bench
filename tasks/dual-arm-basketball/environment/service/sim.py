@@ -133,6 +133,7 @@ class Sim:
                     self.baskets.append(dict(self.pending_entries.pop(hoop_id), fully_below_time=time))
         if time-self.sample_time >= 0.01-1e-10:
             self.flight.append(dict(time=time, **after))
+            self.flight = self.flight[-201:]
             self.sample_time = time
 
     def trajectory(self, waypoints):

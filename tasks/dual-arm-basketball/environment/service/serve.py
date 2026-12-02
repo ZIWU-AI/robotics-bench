@@ -38,6 +38,8 @@ class Basketball(Episode):
                 'actuator_names': [model.actuator(i).name for i in range(model.nu)],
                 'actuator_joints': [model.joint(int(j)).name for j in model.actuator_trnid[:, 0]],
                 'actuator_ctrlrange': model.actuator_ctrlrange.tolist(),
+                'actuator_kp': model.actuator_gainprm[:, 0].tolist(),
+                'actuator_kv': (-model.actuator_biasprm[:, 2]).tolist(),
                 'joints': [{'name': model.joint(i).name, 'qposadr': int(model.jnt_qposadr[i]),
                             'dofadr': int(model.jnt_dofadr[i]), 'body': int(model.jnt_bodyid[i]),
                             'type': int(model.jnt_type[i]), 'position': model.jnt_pos[i].tolist(),

@@ -48,11 +48,15 @@ def layouts(config):
             renderer.update_scene(world.data, camera=cam, scene_option=option())
             target = layout['hoops'][layout['target']]['center']
             frame = annotate(renderer.render(), [f'Case {index+1}: {layout["id"]} | target {layout["target"]} hoop {target} m',
-                'Fixed ball / robot starts | Base x: [-0.65, 0.65] m | Left y: [0.25, 1.35], right y: [-1.35, -0.25] m'])
+                'Fixed ball / robot starts | Shared base workspace: x [-0.65, 0.65] m, y [-1.35, 1.35] m'])
             Image.fromarray(frame).save(OUT / f'layout-{index+1}.png')
             if index == 0:
                 renderer.update_scene(world.data, camera=camera([0, 0, 0.55], 4.6, 110, -28), scene_option=option())
                 Image.fromarray(annotate(renderer.render(), [f'Initial robot and ball arrangement | Panda + left/right LEAP | ball diameter {2*config["ball"]["radius"]:.3f} m'])).save(OUT / 'robot-initial.png')
+                centre = np.array(layout['hoops']['right']['center'])
+                renderer.update_scene(world.data, camera=camera(centre+[0.19, 0, 0.06], 1.05, -45, -18), scene_option=option())
+                Image.fromarray(annotate(renderer.render(), ['Ring / board assembly | mounting plate, horizontal arm and twin braces',
+                    'All orange mounting parts have physical collision surfaces'])).save(OUT / 'hoop-assembly.png')
     print('Rendered all three layouts', flush=True)
 
 
@@ -107,7 +111,6 @@ def collision_video(config):
                     writer.stdin.write(frame.tobytes())
                     if collided and capture is None:
                         capture = ball
-                        Image.fromarray(frame).save(OUT / f'{surface}-spin-{spin:+d}.png')
             report.append({'surface': surface, 'initial_spin': spin, 'contacted': collided, 'before': before,
                            'after_first_contact': capture, 'final': world.ball_state(),
                            'max_penetration_m': world.max_penetration, 'warnings': world.data.warning.number.tolist()})
