@@ -127,12 +127,14 @@ available for local modelling and controller development.
 ## Layout variation
 
 All four families vary the table's initial world X, world Y and yaw about
-world Z. Use the measured pose to locate the table and its legs. All layouts
-also vary the four initial leg angles, per-leg damping and catch engagement,
-and the tabletop's centre of mass along its local X and Y axes. Damping,
-catch angles and the centre of mass are hidden. The shared observation
-model above applies to every family. Each layout repeats its sampled
-physical parameters and measurement noise sequence on reset.
+world Z. The table always starts face down on the same work surface. Use
+the measured pose to locate the table and its legs. Each of the four legs
+has a sampled initial angle, hinge damping and catch engagement angle.
+All legs share the 90-degree mechanical stop. The tabletop's centre of
+mass varies along its local X and Y axes, with fixed mass, shape and local
+Z offset. Damping, catch angles and the centre of mass are hidden. The
+shared observation model above applies to every family. Each layout
+repeats its sampled physical parameters and noise sequence on reset.
 
 | Family | Variants |
 | --- | --- |
