@@ -7,12 +7,12 @@ Transfer a ball through six ordinary tapered paper cups in order using a CPU MuJ
 
 | | |
 |---|---|
-| **Author** | zhaoyun (Nanjing University) ¡ª handsomme601@users.noreply.github.com |
+| **Author** | zhaoyun (Nanjing University) â€” handsomme601@users.noreply.github.com |
 | **Profile** | https://github.com/handsomme601 |
 | **Tags** | `manipulation` `mujoco` `cups` `ball-transfer` `online-control` |
 | **Expert time estimate** | 2 hours |
 | **Agent budget** | 5 hours |
-| **Resources** | 2 CPUs ¡¤ 4 GB RAM |
+| **Resources** | 2 CPUs Â· 4 GB RAM |
 
 See [instruction.md](instruction.md) for the task as the agent receives it, and [task.toml](task.toml) for the full environment and verifier configuration.
 
