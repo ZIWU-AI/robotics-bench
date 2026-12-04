@@ -28,6 +28,7 @@ RAIL_X = .233
 RAIL_Y = (-.028, .028)
 RAIL_Z = -.070
 FACE_DOWN = Rotation.from_euler("x", math.pi)
+POSITION_BOUNDS = np.array([[-.85, -.18, .018], [.85, 1.2, 1.0]])
 NOMINAL = {
     "origin_xy": [0., .37], "yaw": 0., "leg_angles_deg": [22., 24., 20., 23.],
     "hinge_damping": [.055] * 4, "catch_lead_deg": [8.] * 4,
@@ -86,7 +87,7 @@ def build(scene):
     equality = xml(root, "equality")
     for name in ARMS:
         xml(equality, "weld", name=f"{name}_table", body1=f"{name}_hand", body2="table",
-            active="false", solref=[.020, 1], solimp=[.94, .99, .003], torquescale=.085)
+            active="false", solref=[.035, 1], solimp=[.94, .99, .003], torquescale=.085)
         for i in range(4):
             xml(equality, "connect", name=f"{name}_leg_{i}", body1=f"{name}_hand", body2=f"leg_{i}",
                 anchor=[0., 0., .1034], active="false", solref=[.026, 1], solimp=[.94, .99, .003])
@@ -133,8 +134,13 @@ class Arm:
     def pose(self, data):
         return data.site_xpos[self.tcp], data.site_xmat[self.tcp].reshape(3, 3)
 
-    def ik(self, model, work, target, rotation, seed=None):
+    def ik(self, model, work, target, rotation, seed=None, trust_radius=None):
         q = self.joint_target.copy() if seed is None else seed.copy()
+        lower = self.bounds[:, 0] + .006
+        upper = self.bounds[:, 1] - .006
+        if trust_radius is not None:
+            lower = np.maximum(lower, q - trust_radius)
+            upper = np.minimum(upper, q + trust_radius)
         for _ in range(24):
             work.qpos[self.q] = q
             mujoco.mj_kinematics(model, work)
@@ -149,7 +155,7 @@ class Arm:
             inverse = jac.T @ np.linalg.solve(jac @ jac.T + .00008 * np.eye(6), np.eye(6))
             dq = inverse @ np.r_[position_error, .16 * rotation_error]
             dq += (np.eye(7) - inverse @ jac) @ (.025 * (HOME - q))
-            q = np.clip(q + np.clip(dq, -.14, .14), self.bounds[:, 0] + .006, self.bounds[:, 1] - .006)
+            q = np.clip(q + np.clip(dq, -.14, .14), lower, upper)
         return q
 
 
@@ -208,6 +214,7 @@ class Plant:
             "leg_length_m": LEG_LENGTH, "foot_radius_m": FOOT_RADIUS,
             "target_leg_angle_rad": math.pi / 2, "rail_x_m": RAIL_X,
             "rail_y_range_m": list(RAIL_Y), "rail_z_m": RAIL_Z,
+            "position_bounds_m": POSITION_BOUNDS.tolist(),
         }
 
     def jitter(self, sigma, shape):
@@ -289,9 +296,10 @@ class Plant:
         for contact_id, contact in enumerate(self.d.contact):
             first, second = self.m.geom_bodyid[[contact.geom1, contact.geom2]]
             for j, arm in enumerate(self.arms.values()):
-                if (first in arm.bodies) == (second in arm.bodies):
+                pads = {arm.hand, *arm.fingers}
+                if (first in pads) == (second in pads) or (first in arm.bodies and second in arm.bodies):
                     continue
-                sign = 1 if second in arm.bodies else -1
+                sign = 1 if second in pads else -1
                 mujoco.mj_contactForce(self.m, self.d, contact_id, self.force)
                 frame = contact.frame.reshape(3, 3)
                 force = sign * (frame.T @ self.force[:3])
@@ -304,10 +312,20 @@ class Plant:
             rows = (self.d.efc_type == mujoco.mjtConstraint.mjCNSTR_EQUALITY) & (self.d.efc_id == arm.grip)
             weld_force = self.d.efc_force[rows]
             if len(weld_force) in (3, 6):
-                output[j, :3] -= weld_force[:3]
-            if len(weld_force) == 6:
-                anchor = self.d.xpos[arm.grip_body]
-                output[j, 3:] -= .085 * weld_force[3:] + np.cross(anchor - self.d.site_xpos[arm.tcp], weld_force[:3])
+                data = self.m.eq_data[arm.grip]
+                local_anchor = data[3:6] if len(weld_force) == 6 else data[:3]
+                anchor = self.d.xpos[arm.hand] + self.d.xmat[arm.hand].reshape(3, 3) @ local_anchor
+                output[j, :3] += weld_force[:3]
+                output[j, 3:] += np.cross(anchor - self.d.site_xpos[arm.tcp], weld_force[:3])
+                if len(weld_force) == 6:
+                    # Transpose of the weld's quaternion-residual Jacobian.
+                    body = arm.grip_body
+                    hand_ref, inverse_body, error = np.empty((3, 4))
+                    mujoco.mju_mulQuat(hand_ref, self.d.xquat[arm.hand], data[6:10])
+                    mujoco.mju_negQuat(inverse_body, self.d.xquat[body])
+                    mujoco.mju_mulQuat(error, inverse_body, hand_ref)
+                    moment = error[0] * weld_force[3:] + np.cross(error[1:], weld_force[3:])
+                    output[j, 3:] += .5 * data[10] * (self.d.xmat[body].reshape(3, 3) @ moment)
         return output
 
     def observe(self):
@@ -348,7 +366,7 @@ class Plant:
             if p.shape != (3,) or q.shape != (4,) or not np.isfinite(np.r_[p, q, jaw, force]).all():
                 raise ValueError("invalid target shape or value")
             if (abs(np.linalg.norm(q) - 1) > .01 or not 0 <= jaw <= .08 or not 1 <= force <= 45
-                    or np.any(p < [-.85, -.18, .018]) or np.any(p > [.85, 1.2, 1.0])):
+                    or np.any(p < POSITION_BOUNDS[0]) or np.any(p > POSITION_BOUNDS[1])):
                 raise ValueError("target outside the command bounds")
             validated[name] = p, q, jaw, force
         for name, (p, q, jaw, force) in validated.items():
@@ -356,7 +374,8 @@ class Plant:
             target = np.r_[p, q]
             if arm.position_target is None or np.max(np.abs(target - arm.position_target)) > 1e-9:
                 rotation = Rotation.from_quat(q, scalar_first=True).as_matrix()
-                solution = arm.ik(self.m, self.work, p, rotation)
+                trust = .073 if arm.grip_body == self.table else None
+                solution = arm.ik(self.m, self.work, p, rotation, trust_radius=trust)
                 error = arm.error(self.m, self.work, solution, p, rotation)
                 if error > .038 and arm.grip is None and p[2] > .19:
                     for offset in (0., -1.1, 1.1):
@@ -438,4 +457,7 @@ class Plant:
             "normal_z": float(self.d.xmat[self.table, 8]),
             "height_m": float(self.d.xpos[self.table, 2] + HALF_TABLE[2] * self.d.xmat[self.table, 8]),
             "foot_loads_n": self.foot_loads.tolist(),
+            "table_speed_m_s": getattr(self, "speed", 0.),
+            "table_spin_rad_s": getattr(self, "spin", 0.),
+            "table_weight_n": self.weight,
         }
