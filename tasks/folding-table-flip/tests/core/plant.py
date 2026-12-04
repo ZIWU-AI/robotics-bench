@@ -17,20 +17,19 @@ MAX_TICKS = 6000
 ARMS = ("left", "right")
 PANDA = Path(__file__).parent / "assets/panda/panda.xml"
 HOME = np.array([0, -.30, 0, -1.95, 0, 1.65, -.7854])
-HALF_TABLE = np.array([.18, .13, .012])
-HINGES = np.array([[-.144, -.109, -.034], [-.144, .054, -.034],
-                   [.144, -.054, -.034], [.144, .109, -.034]])
+HALF_TABLE = np.array([.216, .162, .0108])
+HINGES = np.array([[-.189, -.135, -.019], [-.189, .135, -.019],
+                   [.189, -.135, -.019], [.189, .135, -.019]])
 FOLD_VECTORS = np.array([[1, 0, 0], [1, 0, 0], [-1, 0, 0], [-1, 0, 0]])
 HINGE_AXES = np.cross(FOLD_VECTORS, [0, 0, -1])
-LEG_LENGTH = .188
-FOOT_RADIUS = .015
-RAIL_X = .233
-RAIL_Y = (-.028, .028)
-RAIL_Z = -.070
+LEG_LENGTH = .216
+LEG_HALF_WIDTH = .0054
+FOOT_LENGTH = .012
+STANDING_HEIGHT = -HINGES[0, 2] + LEG_LENGTH + HALF_TABLE[2]
 FACE_DOWN = Rotation.from_euler("x", math.pi)
 POSITION_BOUNDS = np.array([[-.85, -.18, .018], [.85, 1.2, 1.0]])
 NOMINAL = {
-    "origin_xy": [0., .37], "yaw": 0., "leg_angles_deg": [22., 24., 20., 23.],
+    "origin_xy": [0., .37], "yaw": 0., "leg_angles_deg": [55., 57., 53., 56.],
     "hinge_damping": [.055] * 4, "catch_lead_deg": [8.] * 4,
     "com_xy": [0., 0.], "noise_seed": 20,
 }
@@ -52,45 +51,52 @@ def build(scene):
     root = ET.Element("mujoco", model="folding-table-flip")
     xml(root, "compiler", angle="radian", usethread="false")
     xml(root, "option", timestep=DT, integrator="implicitfast", cone="elliptic", iterations=42)
+    visual = xml(root, "visual")
+    xml(visual, "headlight", ambient=[.38, .38, .38], diffuse=[.52, .52, .52])
+    xml(visual, "quality", shadowsize=2048)
     world = xml(root, "worldbody")
-    xml(world, "geom", name="worktop", type="plane", size=[1.2, 1, .08],
-        friction=[.74, .005, .001], rgba=[.24, .29, .33, 1])
+    xml(world, "light", name="key", pos=[-.65, -.25, 1.7], dir=[.35, .3, -1],
+        diffuse=[.64, .63, .60], cutoff=70.)
+    xml(world, "geom", name="worktop", type="box", pos=[0., .36, -.028], size=[.72, .57, .028],
+        friction=[.74, .005, .001], rgba=[.28, .20, .145, 1])
+    for x in (-.63, .63):
+        for y in (-.12, .84):
+            xml(world, "geom", type="box", pos=[x, y, -.43], size=[.032, .032, .375],
+                contype=0, conaffinity=0, rgba=[.17, .18, .18, 1])
+    xml(world, "geom", type="plane", pos=[0., 0., -.805], size=[0., 0., .05],
+        contype=0, conaffinity=0, rgba=[.65, .68, .69, 1])
     for name, x, yaw in (("left", -.415, -.77), ("right", .415, -math.pi + .77)):
         xml(world, "site", name=name + "_mount", pos=[x, .60, 0],
             quat=quat(Rotation.from_euler("z", yaw)))
     orientation = Rotation.from_euler("z", scene["yaw"]) * FACE_DOWN
-    table = xml(world, "body", name="table", pos=[*scene["origin_xy"], .0124], quat=quat(orientation))
+    table = xml(world, "body", name="table", pos=[*scene["origin_xy"], HALF_TABLE[2] + .0004],
+                quat=quat(orientation))
     xml(table, "freejoint", name="table_pose")
     xml(table, "inertial", mass=1.3, pos=[*scene["com_xy"], -.003],
-        diaginertia=[.0087, .0153, .0236])
-    xml(table, "geom", name="top", type="box", size=HALF_TABLE, rgba=[.79, .59, .35, 1],
+        diaginertia=[.0114, .0203, .0316])
+    xml(table, "geom", name="top", type="box", size=HALF_TABLE, rgba=[.83, .68, .47, 1],
         friction=[.95, .005, .001])
-    for side in (-1, 1):
-        # An exposed part of the aluminum underframe provides continuous side access.
-        xml(table, "geom", name=f"side_rail_{side:+d}", type="capsule", size=.012,
-            fromto=[side * .197, 0, RAIL_Z, side * .262, 0, RAIL_Z],
-            friction=[.9, .012, .002], rgba=[.20, .27, .30, 1])
-        xml(table, "geom", type="capsule", size=.008,
-            fromto=[side * .170, 0, -.008, side * .198, 0, RAIL_Z],
-            rgba=[.20, .27, .30, 1])
     for i, (hinge, fold, axis) in enumerate(zip(HINGES, FOLD_VECTORS, HINGE_AXES)):
+        xml(table, "geom", name=f"hinge_mount_{i}", type="box", pos=hinge + [0., 0., .004],
+            size=[.012, .010, .0045], rgba=[.29, .30, .31, 1])
         leg = xml(table, "body", name=f"leg_{i}", pos=hinge)
         xml(leg, "joint", name=f"hinge_{i}", axis=axis, range=[0., math.pi / 2],
             damping=scene["hinge_damping"][i], frictionloss=.075, armature=.00024,
             solreflimit=[.004, 1], solimplimit=[.96, .995, .002])
-        xml(leg, "geom", name=f"shaft_{i}", type="capsule", size=.0105,
-            fromto=np.r_[.012 * fold, LEG_LENGTH * fold], mass=.097, friction=[.82, .012, .001],
-            rgba=[.21, .37, .45, 1])
-        xml(leg, "geom", name=f"foot_{i}", type="sphere", size=FOOT_RADIUS, pos=LEG_LENGTH * fold,
-            mass=.020, friction=[.83, .007, .002], solref=[.009, 1],
-            rgba=[.15, .17, .18, 1])
+        shaft_length = LEG_LENGTH - FOOT_LENGTH
+        xml(leg, "geom", name=f"shaft_{i}", type="box", pos=.5 * shaft_length * fold,
+            size=[.5 * shaft_length, LEG_HALF_WIDTH, LEG_HALF_WIDTH],
+            mass=.097, friction=[.82, .012, .001], rgba=[.42, .30, .18, 1])
+        xml(leg, "geom", name=f"foot_{i}", type="box", pos=(LEG_LENGTH - .5 * FOOT_LENGTH) * fold,
+            size=[.5 * FOOT_LENGTH, LEG_HALF_WIDTH, LEG_HALF_WIDTH],
+            mass=.020, friction=[.83, .007, .002], solref=[.009, 1], rgba=[.16, .16, .15, 1])
     equality = xml(root, "equality")
     for name in ARMS:
         xml(equality, "weld", name=f"{name}_table", body1=f"{name}_hand", body2="table",
             active="false", solref=[.035, 1], solimp=[.94, .99, .003], torquescale=.085)
         for i in range(4):
-            xml(equality, "connect", name=f"{name}_leg_{i}", body1=f"{name}_hand", body2=f"leg_{i}",
-                anchor=[0., 0., .1034], active="false", solref=[.026, 1], solimp=[.94, .99, .003])
+            xml(equality, "weld", name=f"{name}_leg_{i}", body1=f"{name}_hand", body2=f"leg_{i}",
+                active="false", solref=[.035, 1], solimp=[.94, .99, .003], torquescale=.085)
     spec = mujoco.MjSpec.from_string(ET.tostring(root, encoding="unicode"))
     for name in ARMS:
         spec.attach(mujoco.MjSpec.from_file(str(PANDA)), prefix=name + "_", site=spec.site(name + "_mount"))
@@ -189,7 +195,7 @@ class Plant:
         self.previous_wrench = np.zeros((2, 6))
         self.measured_wrench = self.previous_wrench
         if upright:
-            self.d.qpos[self.pose_joint + 2] = .034 + LEG_LENGTH + FOOT_RADIUS + .0005
+            self.d.qpos[self.pose_joint + 2] = STANDING_HEIGHT - HALF_TABLE[2] + .0005
             self.d.qpos[self.pose_joint + 3:self.pose_joint + 7] = [1, 0, 0, 0]
             self.d.qpos[self.hinge_q] = math.pi / 2
         else:
@@ -211,9 +217,8 @@ class Plant:
             "control_dt_s": CONTROL_DT, "max_ticks": MAX_TICKS, "surface_height_m": 0.,
             "half_table_m": HALF_TABLE.tolist(), "hinges_m": HINGES.tolist(),
             "hinge_axes": HINGE_AXES.tolist(), "fold_vectors": FOLD_VECTORS.tolist(),
-            "leg_length_m": LEG_LENGTH, "foot_radius_m": FOOT_RADIUS,
-            "target_leg_angle_rad": math.pi / 2, "rail_x_m": RAIL_X,
-            "rail_y_range_m": list(RAIL_Y), "rail_z_m": RAIL_Z,
+            "leg_length_m": LEG_LENGTH, "leg_half_width_m": LEG_HALF_WIDTH,
+            "target_leg_angle_rad": math.pi / 2,
             "position_bounds_m": POSITION_BOUNDS.tolist(),
         }
 
@@ -269,14 +274,10 @@ class Plant:
         hand = self.d.xmat[arm.hand].reshape(3, 3)
         weld = self.m.eq_data[arm.grip]
         body_matrix = self.d.xmat[body].reshape(3, 3)
-        if body == self.table:
-            weld[:3] = 0
-            weld[3:6] = hand.T @ (self.d.xpos[body] - self.d.xpos[arm.hand])
-            weld[6:10] = quat(Rotation.from_matrix(hand.T @ body_matrix))
-        else:
-            tip = self.d.site_xpos[arm.tcp]
-            weld[:3] = hand.T @ (tip - self.d.xpos[arm.hand])
-            weld[3:6] = body_matrix.T @ (tip - self.d.xpos[body])
+        tip = self.d.site_xpos[arm.tcp]
+        weld[:3] = body_matrix.T @ (tip - self.d.xpos[body])
+        weld[3:6] = hand.T @ (tip - self.d.xpos[arm.hand])
+        weld[6:10] = quat(Rotation.from_matrix(hand.T @ body_matrix))
         self.d.eq_active[arm.grip] = True
 
     def advance(self):

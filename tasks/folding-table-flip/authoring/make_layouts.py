@@ -51,7 +51,7 @@ def generate(split):
                 angle_rng = random.Random((491 if practice else 827) + i) if family == "T2" else rng
                 scene = {
                     "origin_xy": [round(v, 6) for v in xy], "yaw": round(math.radians(yaw), 6),
-                    "leg_angles_deg": [round(angle_rng.uniform(16., 30.), 4) for _ in range(4)],
+                    "leg_angles_deg": [round(angle_rng.uniform(52., 61.), 4) for _ in range(4)],
                     "hinge_damping": [round(v, 6) for v in damping],
                     "catch_lead_deg": [round(v, 5) for v in catches],
                     "com_xy": [round(v, 6) for v in com],

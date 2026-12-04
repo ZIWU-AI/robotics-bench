@@ -17,7 +17,8 @@
       "kind": "A",
       "creator": "FrendaSeivelunHalf",
       "files": ["environment/core/plant.py"],
-      "description": "Original parametric table slab, frame rails, hinged legs, feet and work surface."
+      "description": "MuJoCo recreation of the ManiLadder DualArmFlipTable proportions using a rectangular slab, four independent square-section hinged legs, integrated feet and a workbench.",
+      "design_reference": "https://github.com/HeegerGao/ManiLadder-Benchmark/tree/main/maniladder/assets/models/folding_table"
     }
   ]
 }

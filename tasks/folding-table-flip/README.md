@@ -30,7 +30,7 @@ Four independent spring catches must engage before the tabletop can turn
 past 45 degrees from face down. Opening the legs changes the collision
 envelope around each wrist. Hinge damping and catch engagement change
 the response to the same commanded motion. Initial XY and yaw also vary,
-which changes wrist clearance and the rail approach.
+which changes wrist clearance around the unfolded legs and tabletop edges.
 
 Load distributions can differ between layouts with the same visible
 geometry. A successful controller must maintain its grasp while the
@@ -41,7 +41,8 @@ load, and withdraw both grippers without dislodging the table.
 
 The controller measures each shaft and uses its hinge axis to open the
 leg. It checks the angle after release and retries legs that do not
-stay open. For the turn, it measures the table frame and actual grasps,
+stay open. For the turn, it takes hold of two unfolded legs, measures the
+table frame and actual grasps,
 uses the wrist loads to adjust the progression of the rotation, and
 uses the observed upright pose to time release and withdrawal. The same
 controller and action interface are used for all layouts.

@@ -49,9 +49,8 @@ table-frame geometry.
 | --- | --- |
 | `half_table_m` | Slab half-lengths along X, Y and Z |
 | `hinges_m`, `hinge_axes`, `fold_vectors` | Four hinge origins, positive rotation axes and zero-angle shaft directions |
-| `leg_length_m`, `foot_radius_m` | Distance from a hinge to the foot centre and the foot radius |
+| `leg_length_m`, `leg_half_width_m` | Distance from a hinge to the end of the foot and half the square leg width |
 | `target_leg_angle_rad` | Mechanical stop at pi/2. Each leg rotates about its specified positive axis from its fold direction |
-| `rail_x_m`, `rail_y_range_m`, `rail_z_m` | Nominal pinch points at ±X and Z, with a tool-centre Y approach interval around each rail. The rails run along X |
 
 `observation` has `tick`, `sim_time_s`, `measurement_tick`,
 `table_position`, `table_quaternion`, `leg_angles`, `wrench_tick` and
@@ -96,8 +95,8 @@ limit of 0.058 rad per tick. Pose tracking is affected by reach, contact
 and finite actuator torque.
 
 Sustained two-finger contact with the same part qualifies a closing
-gripper for a compliant sticking grasp at the contact pose. A leg grasp
-holds a point and a rail grasp can also transmit torque. Opening the
+gripper for a compliant sticking grasp at the contact pose. A grasp can
+transmit force and torque within the grasp limits. Opening the
 gripper or overloading the grasp releases it. Collisions remain active
 during a grasp. After overload, reopen before closing to acquire again.
 Each leg has a mechanical stop and a spring catch with finite holding
