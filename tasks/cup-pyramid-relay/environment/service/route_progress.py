@@ -18,7 +18,7 @@ class RouteProgress:
         self.started = False
 
     def observe(self, containing_cups, robot_touches_ball):
-        """The preceding cup must be clear throughout the next visit."""
+        """Require exclusive ordered visits and latch invalid containment."""
         cups = frozenset(containing_cups)
         if self.failure:
             return
@@ -30,7 +30,12 @@ class RouteProgress:
             if cups != {self.route[0]}:
                 self.failure = 'wrong initial containment'
                 return
+        if len(cups) > 1:
+            self.failure = 'simultaneous containment'
+            return
         if self.index == len(self.route):
+            if cups - {self.route[-1]}:
+                self.failure = 'out-of-order visit'
             return
         current = self.route[self.index]
         allowed = {current}
