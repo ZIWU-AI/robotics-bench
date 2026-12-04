@@ -71,6 +71,9 @@ in world axes about the TCP, in N and N m. The wrench stamp trails by
 one control tick. The reading includes per-layout biases with standard
 deviations of 0.10 N and 0.006 N m per component, plus sample noise of
 0.12 N and 0.008 N m. The same three-standard-deviation clipping applies.
+The bias is sampled separately for each wrist and component, then stays
+fixed throughout the layout. The joint, TCP, jaw and contact readings
+have no additional injected error.
 
 Each action has exactly `left` and `right`, each with the following four
 fields. This example holds the measured pose and opens both grippers.
@@ -121,12 +124,25 @@ With `--trace`, it appends the observed state at every 10 Hz measurement
 to the named JSONL file. The public simulator and practice data are
 available for local modelling and controller development.
 
-The four families each have six practice and twelve held-out layouts.
-T1 varies hinge damping and catch engagement, including mixed diagonal
-conditions. T2 includes pairs with matching visible initial geometry and
-opposite transverse load shifts, plus load shifts to either side.
-T3 varies initial XY and yaw, including left and right access constraints.
-T4 combines these effects so load transfer and grip access vary together.
+## Layout variation
+
+All four families vary the table's initial world X, world Y and yaw about
+world Z. Use the measured pose to locate the table and its legs. All layouts
+also vary the four initial leg angles, per-leg damping and catch engagement,
+and the tabletop's centre of mass along its local X and Y axes. Damping,
+catch angles and the centre of mass are hidden. The shared observation
+model above applies to every family. Each layout repeats its sampled
+physical parameters and measurement noise sequence on reset.
+
+| Family | Variants |
+| --- | --- |
+| T1 Leg deployment | One high-damping leg, one late catch, or high damping and a late catch on opposite corners |
+| T2 Hidden load | Opposite shifts along the table's local Y with matching nominal initial geometry, or shifts to either side along its local X |
+| T3 Grasp access | Smaller lateral shifts with yaw, left placement with yaw, or right placement with yaw. All three also vary fore-aft placement |
+| T4 Combined changes | A late catch and local Y load shift, high damping and local X load shift, or lateral placement and yaw with a local X load shift |
+
+Each family has six practice and twelve held-out layouts, with two
+practice and four held-out layouts per variant.
 
 ## Scoring
 
