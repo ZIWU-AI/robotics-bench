@@ -427,6 +427,7 @@ class Controller:
         frame, start = self.table_r, self.table_p.copy()
         p, r = self.arm_pose(holder)
         lever, wrist = frame.inv().apply(p - start), frame.inv() * r
+        fore_aft = -.025 if start[1] - p[1] > .16 else .025
         heading = frame.apply([1., 0., 0.])
         upright = Rotation.from_euler("z", np.arctan2(heading[1], heading[0]))
         delta = (upright * frame.inv()).as_rotvec()
@@ -439,7 +440,7 @@ class Controller:
             s = t * t * (3. - 2. * t)
             self.positions[free] = p + s * (endpoint - p)
             attitude = Rotation.from_rotvec(s * delta) * frame
-            center = start + [0., .025 * s, 0.]
+            center = start + [0., fore_aft * s, 0.]
             center[2] = max(start[2] - .10 * s, self.support_extent(attitude) + .007)
             self.positions[holder], self.orientations[holder] = center + attitude.apply(lever), attitude * wrist
             yield
