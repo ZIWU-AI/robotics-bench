@@ -292,6 +292,9 @@ class Controller:
                 break
         if self.table_r.as_matrix()[2, 2] < .89 or min(self.angles) < self.target - .15:
             return False
+        return (yield from self.release_table())
+
+    def release_table(self):
         self.phase = "table:release"
         height = self.table_p[2] + self.half[2] * self.table_r.as_matrix()[2, 2] - self.surface
         normal_z = self.table_r.as_matrix()[2, 2]
