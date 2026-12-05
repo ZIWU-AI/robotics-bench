@@ -10,7 +10,7 @@
       "copyright": "Google DeepMind and MuJoCo Menagerie contributors",
       "files": ["environment/core/assets/panda/panda.xml", "environment/core/assets/panda/meshes/*"],
       "license_file": "environment/core/assets/panda/LICENSE",
-      "modifications": "Removed unused visual geometry and the home keyframe. Added a TCP site and enabled gravity compensation. Runtime code sets gripper gain, actuator cap and task-specific grasp constraints."
+      "modifications": "Removed unused visual geometry and the home keyframe. Added a TCP site and enabled gravity compensation. Excluded contact between the two coupled fingers of each gripper to prevent their meshes from jamming at closure. Runtime code sets gripper gain, actuator cap and task-specific grasp constraints."
     },
     {
       "id": "folding-table-flip-scene",

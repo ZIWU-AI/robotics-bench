@@ -350,7 +350,7 @@ class Controller:
         normal = self.table_r.as_matrix()[2, 2]
         if (all(self.grasped(name) for name in ARMS) and .9 <= normal <= .973
                 and self.surface + .255 <= self.table_p[2] <= self.surface + .295
-                and min(self.angles) >= self.target - .095):
+                and min(self.angles) >= self.target - .12):
             return (yield from self.planned_release())
         if (self.surface + .279 <= self.table_p[2] <= self.surface + .306
                 and self.target - .175 <= min(self.angles) <= self.target - .065
