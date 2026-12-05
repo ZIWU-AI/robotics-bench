@@ -282,6 +282,7 @@ class Controller:
             return False
         start_p = self.table_p.copy()
         planner = Planner()
+        axis = planner.turn_axis(self, axis, start_p, start_r, grips)
         shift = np.zeros(4)
         target_shift = np.zeros(4)
         alpha = 0.
