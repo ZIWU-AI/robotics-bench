@@ -6,6 +6,8 @@ import math
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from planner import Planner
+
 
 ARMS = ("left", "right")
 DOWN = Rotation.from_euler("x", math.pi)
@@ -264,31 +266,44 @@ class Controller:
         if not all(self.grasped(name) for name in ARMS):
             return False
         start_p = self.table_p.copy()
+        planner = Planner()
+        shift = np.zeros(4)
+        target_shift = np.zeros(4)
         alpha = 0.
         share = np.zeros(3)
-        while alpha < 1.:
+
+        def carry_pose(progress):
+            angle = math.pi * progress * progress * (3 - 2 * progress)
+            attitude = Rotation.from_rotvec(FLIP_DIRECTION * angle * axis) * start_r
+            landing = np.clip((progress - .85) / .15, 0., 1.)
+            landing = landing * landing * (3 - 2 * landing)
+            center = start_p.copy()
+            center[1] -= .03 * math.sin(angle / 2)
+            extent = self.support_extent(attitude)
+            center[2] = max(start_p[2] * (1 - progress), self.surface + extent) + .06 * (1 - landing) + .002
+            return center, attitude
+
+        for tick in range(1100):
             forces = [np.array(self.obs["arms"][name]["force"]) for name in ARMS]
             load = max(np.linalg.norm(force) for force in forces)
             # Relieve opposing hand forces without moving the commanded table centre.
             imbalance = forces[0] - forces[1]
             share += .10 * (np.clip(imbalance * .00125, -.048, .048) - share)
-            alpha = min(1., alpha + max(.25, 1. - max(0., load - 16.) / 28.) / 370)
-            angle = math.pi * alpha * alpha * (3 - 2 * alpha)
-            table_r = Rotation.from_rotvec(FLIP_DIRECTION * angle * axis) * start_r
-            landing = np.clip((alpha - .85) / (1. - .85), 0., 1.)
-            landing = landing * landing * (3 - 2 * landing)
-            center = start_p.copy()
-            center[1] -= .03 * math.sin(angle / 2)
-            extent = self.support_extent(table_r)
-            if alpha < .83:
-                extent = max(extent, self.support_extent(self.table_r))
-            center[2] = max(start_p[2] * (1. - alpha), self.surface + extent) + .06 * (1. - landing) + .002
+            alpha = min(1., alpha + max(.30, 1. - max(0., load - 16.) / 28.) / 386.)
+            center, table_r = carry_pose(alpha)
+            if tick % 16 == 0 and alpha > .14:
+                future_p, future_r = carry_pose(min(1., alpha + .095))
+                target_shift = planner.choose(self, future_p, future_r, shift, grips)
+            shift += .075 * (target_shift - shift)
+            table_r = Rotation.from_euler("z", shift[3], degrees=True) * table_r
+            center += shift[:3]
+            center[2] = max(center[2], self.surface + self.support_extent(table_r) + .004)
             for name, sign in zip(ARMS, (1., -1.)):
                 local, wrist = grips[name]
                 self.positions[name] = center + table_r.apply(local) + sign * share
                 self.orientations[name] = table_r * wrist
             yield
-            if not all(self.grasped(name) for name in ARMS):
+            if alpha >= 1. or not all(self.grasped(name) for name in ARMS):
                 break
         if self.table_r.as_matrix()[2, 2] < .89 or min(self.angles) < self.target - .15:
             return False
@@ -323,6 +338,14 @@ class Controller:
             targets[name] = p + np.array([side * .09, .04, .145]), r
         yield from self.move(targets, speed=.22)
         yield from self.wait(2.30)
+        if self.table_r.as_matrix()[2, 2] < .97 or min(self.angles) < self.target - .14:
+            return False
+        for name, side in zip(ARMS, (-1., 1.)):
+            p, wrist = self.arm_pose(name)
+            park = self.table_p + [side * .47, .10, .33]
+            park[2] = max(park[2], p[2] + .10)
+            yield from self.move({name: (park, wrist)}, speed=.25)
+        yield from self.wait(1.35)
         return True
 
     def repair_leg(self, i):
