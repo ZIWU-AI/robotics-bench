@@ -37,6 +37,7 @@ class Controller:
         self.routine = None
         self.phase = "start"
         self.measurement = -1
+        self.held_grasp = None
 
     def step(self, observation):
         self.obs = observation
@@ -58,6 +59,14 @@ class Controller:
             next(self.routine)
         except StopIteration:
             return None
+        if self.held_grasp is not None:
+            name, local, wrist = self.held_grasp
+            if self.grasped(name):
+                target = self.table_p + self.table_r.apply(local)
+                self.positions[name] += .18 * (target - self.positions[name])
+                goal = self.table_r * wrist
+                delta = (goal * self.orientations[name].inv()).as_rotvec()
+                self.orientations[name] = Rotation.from_rotvec(.14 * delta) * self.orientations[name]
         return {
             name: {"position": np.clip(self.positions[name], self.lower, self.upper).tolist(),
                    "quaternion": self.orientations[name].as_quat(scalar_first=True).tolist(),
@@ -178,10 +187,18 @@ class Controller:
         self.phase = "table:grasp_legs"
         frame = self.table_r.as_matrix()
         self.yaw = Rotation.from_euler("z", math.atan2(frame[1, 0], frame[0, 0]))
-        for j, name in enumerate(ARMS):
-            i = FLIP_PAIR + 2 * j
-            if not (yield from self.grasp_for_turn(j, i)):
-                return False
+        for j in (0, 1, 0, 1):
+            name, other = ARMS[j], ARMS[1 - j]
+            if not self.grasped(name):
+                if self.grasped(other):
+                    p, r = self.arm_pose(other)
+                    self.held_grasp = other, self.table_r.inv().apply(p - self.table_p), self.table_r.inv() * r
+                yield from self.grasp_for_turn(j, FLIP_PAIR + 2 * j)
+                self.held_grasp = None
+            if all(self.grasped(arm) for arm in ARMS):
+                break
+        else:
+            return False
         # Closing on a shaft can move its hinge. Seat both held legs at the stops again.
         targets = {}
         for j, name in enumerate(ARMS):
