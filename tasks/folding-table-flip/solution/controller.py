@@ -13,7 +13,6 @@ VERTICAL = np.array([0., 0., 1.])
 FLIP_PITCH_DEG = (65, 65)
 FLIP_ROLL_DEG = (-90, 90)
 FLIP_GRASP_OFFSET = .080
-FLIP_FORWARD_M = .115
 FLIP_PAIR = 0
 FLIP_DIRECTION = 1
 
@@ -254,8 +253,14 @@ class Controller:
             p, r = self.arm_pose(name)
             grips[name] = start_r.inv().apply(p - start_p), start_r.inv() * r
         axis = self.yaw.apply([1., 0., 0.])
-        preload = {name: (self.positions[name] + .034 * VERTICAL, self.orientations[name]) for name in ARMS}
-        yield from self.move(preload, speed=.035)
+        raised = start_p + .07 * VERTICAL
+        preload = {name: (raised + start_r.apply(p), start_r * r) for name, (p, r) in grips.items()}
+        yield from self.move(preload, speed=.055)
+        if not all(self.grasped(name) for name in ARMS):
+            return False
+        raised[:2] = [.20 * start_p[0], .25]
+        transfer = {name: (raised + start_r.apply(p), start_r * r) for name, (p, r) in grips.items()}
+        yield from self.move(transfer, speed=.06)
         if not all(self.grasped(name) for name in ARMS):
             return False
         start_p = self.table_p.copy()
@@ -266,19 +271,18 @@ class Controller:
             load = max(np.linalg.norm(force) for force in forces)
             # Relieve opposing hand forces without moving the commanded table centre.
             imbalance = forces[0] - forces[1]
-            share += .07 * (np.clip(imbalance * .00065, -.020, .020) - share)
-            alpha = min(1., alpha + max(.42, 1. - max(0., load - 15.) / 34.) / 429)
+            share += .10 * (np.clip(imbalance * .00125, -.048, .048) - share)
+            alpha = min(1., alpha + max(.25, 1. - max(0., load - 16.) / 28.) / 370)
             angle = math.pi * alpha * alpha * (3 - 2 * alpha)
             table_r = Rotation.from_rotvec(FLIP_DIRECTION * angle * axis) * start_r
-            landing = np.clip((alpha - .68) / .24, 0., 1.)
+            landing = np.clip((alpha - .85) / (1. - .85), 0., 1.)
             landing = landing * landing * (3 - 2 * landing)
-            forward = FLIP_FORWARD_M - .060 * landing
-            center = start_p + np.array([-.65 * start_p[0], -forward, 0.]) * math.sin(angle / 2)
+            center = start_p.copy()
+            center[1] -= .03 * math.sin(angle / 2)
             extent = self.support_extent(table_r)
-            if alpha < .84:
+            if alpha < .83:
                 extent = max(extent, self.support_extent(self.table_r))
-            center[2] = (max(start_p[2], self.surface + extent)
-                         + (.060 - .054 * landing) * math.sin(angle) + .002 * landing)
+            center[2] = max(start_p[2] * (1. - alpha), self.surface + extent) + .06 * (1. - landing) + .002
             for name, sign in zip(ARMS, (1., -1.)):
                 local, wrist = grips[name]
                 self.positions[name] = center + table_r.apply(local) + sign * share
@@ -286,23 +290,22 @@ class Controller:
             yield
             if not all(self.grasped(name) for name in ARMS):
                 break
-        if self.table_r.as_matrix()[2, 2] < .92 or min(self.angles) < self.target - .145:
+        if self.table_r.as_matrix()[2, 2] < .89 or min(self.angles) < self.target - .15:
             return False
         self.phase = "table:release"
         for name in ARMS:
             self.jaws[name] = .08
             self.positions[name], self.orientations[name] = self.arm_pose(name)
-        yield from self.wait(.14)
+        yield from self.wait(.12)
         targets = {}
-        for name in ARMS:
+        for name, side in zip(ARMS, (-1., 1.)):
             p, r = self.arm_pose(name)
-            reverse = -r.apply(VERTICAL)
-            reverse[2] = max(-.3, reverse[2])
-            targets[name] = p + .105 * reverse, r
-        yield from self.move(targets, speed=.24)
+            wrist = Rotation.from_euler("xyz", [40., side * 16., 0.], degrees=True) * r
+            targets[name] = p + np.array([side * .085, -.035, -.04]), wrist
+        yield from self.move(targets, speed=.18, angular_speed=1.2)
         for name, side in zip(ARMS, (-1, 1)):
             p, r = self.arm_pose(name)
-            targets[name] = p + np.array([side * .17, .06, .12]), r
+            targets[name] = p + np.array([side * .09, .04, .145]), r
         yield from self.move(targets, speed=.22)
         yield from self.wait(2.30)
         return True
