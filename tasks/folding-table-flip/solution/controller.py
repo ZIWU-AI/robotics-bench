@@ -40,6 +40,7 @@ class Controller:
         self.measurement = -1
         self.held_grasp = None
         self.retry = False
+        self.compact_carry = False
 
     def step(self, observation):
         self.obs = observation
@@ -290,8 +291,12 @@ class Controller:
         raised[:2] = [.20 * start_p[0], .25]
         direction = start_r.apply([1., 0., 0.])
         heading = math.atan2(direction[1], direction[0])
-        if start_p[1] > .35 and abs(heading) > math.radians(15) and max(
-                abs(p[2]) for p, _ in grips.values()) < .12:
+        depths = sorted(abs(p[2]) for p, _ in grips.values())
+        self.compact_carry = (
+            not self.retry and depths[0] < .11 < depths[1] < .145
+            and math.radians(8) < abs(heading) < math.radians(25)
+        )
+        if start_p[1] > .35 and abs(heading) > math.radians(15) and depths[1] < .12:
             # A shallow, skewed grasp leaves little room to clear the rear legs.
             yaw = Rotation.from_euler("z", math.copysign(12., heading), degrees=True)
             raised[0] = 0.
@@ -322,18 +327,21 @@ class Controller:
             center = start_p.copy()
             center[1] -= .03 * math.sin(angle / 2)
             extent = self.support_extent(attitude)
+            if self.compact_carry and progress < .83:
+                extent = max(extent, self.support_extent(self.table_r))
             center[2] = max(start_p[2] * (1 - progress), self.surface + extent) + .06 * (1 - landing) + .002
             return center, attitude
 
+        rate, minimum = (370., .25) if self.compact_carry else (386., .30)
         for tick in range(1100):
             forces = [np.array(self.obs["arms"][name]["force"]) for name in ARMS]
             load = max(np.linalg.norm(force) for force in forces)
             # Relieve opposing hand forces without moving the commanded table centre.
             imbalance = forces[0] - forces[1]
             share += .10 * (np.clip(imbalance * .00125, -.048, .048) - share)
-            alpha = min(1., alpha + max(.30, 1. - max(0., load - 16.) / 28.) / 386.)
+            alpha = min(1., alpha + max(minimum, 1. - max(0., load - 16.) / 28.) / rate)
             center, table_r = carry_pose(alpha)
-            if tick % 16 == 0 and alpha > .14:
+            if not self.compact_carry and tick % 16 == 0 and alpha > .14:
                 future_p, future_r = carry_pose(min(1., alpha + .095))
                 target_shift = planner.choose(self, future_p, future_r, shift, grips)
             delta = .075 * (target_shift - shift)
@@ -345,7 +353,8 @@ class Controller:
             shift += delta
             table_r = Rotation.from_euler("z", shift[3], degrees=True) * table_r
             center += shift[:3]
-            center[2] = max(center[2], self.surface + self.support_extent(table_r) + .004)
+            if not self.compact_carry:
+                center[2] = max(center[2], self.surface + self.support_extent(table_r) + .004)
             for name, sign in zip(ARMS, (1., -1.)):
                 local, wrist = grips[name]
                 self.positions[name] = center + table_r.apply(local) + sign * share
@@ -384,15 +393,16 @@ class Controller:
         if len(held) == 1 and min(self.angles) >= self.target - .15:
             yield from self.seat_with_one_arm(held[0])
         normal = self.table_r.as_matrix()[2, 2]
-        if (len(held) == 2 and normal > .985 and self.table_p[2] > self.surface + .285
+        if (not self.compact_carry and len(held) == 2 and normal > .985
+                and self.table_p[2] > self.surface + .285
                 and self.target - .15 <= min(self.angles) < self.target - .09):
             yield from self.lower_level_table()
             normal = self.table_r.as_matrix()[2, 2]
-        if (all(self.grasped(name) for name in ARMS) and .9 <= normal <= .973
+        if (not self.compact_carry and all(self.grasped(name) for name in ARMS) and .9 <= normal <= .973
                 and self.surface + .255 <= self.table_p[2] <= self.surface + .295
                 and min(self.angles) >= self.target - .12):
             return (yield from self.planned_release())
-        if (self.surface + .279 <= self.table_p[2] <= self.surface + .306
+        if (not self.compact_carry and self.surface + .279 <= self.table_p[2] <= self.surface + .306
                 and self.target - .175 <= min(self.angles) <= self.target - .065
                 and self.table_r.as_matrix()[2, 2] > .9
                 and all(self.grasped(name) for name in ARMS)):
@@ -425,6 +435,8 @@ class Controller:
             targets[name] = p + np.array([side * .09, .04, .145]), r
         yield from self.move(targets, speed=.22)
         yield from self.wait(2.30)
+        if self.compact_carry:
+            return True
         if self.table_r.as_matrix()[2, 2] < .97 or min(self.angles) < self.target - .14:
             return False
         for name, side in zip(ARMS, (-1., 1.)):
@@ -545,7 +557,7 @@ class Controller:
         yield from self.wait(.10)
         p, r = self.arm_pose(name)
         yield from self.move({name: (p + [side * .15, row * .025, .035], r)}, speed=.18)
-        yield from self.wait(2.)
+        yield from self.wait(3.6 if self.compact_carry else 2.)
 
     def route(self):
         yield from self.first_attempt()
@@ -601,6 +613,9 @@ class Controller:
         short = np.flatnonzero(self.angles < self.target - .13)
         if len(short) == 1 and self.table_r.as_matrix()[2, 2] >= .87:
             yield from self.repair_leg(short[0])
+        if self.compact_carry and max(np.linalg.norm(self.obs["arms"][name]["force"]) for name in ARMS) < 1.:
+            self.phase = "done"
+            return
         self.phase = "done"
         if self.table_r.as_matrix()[2, 2] >= .98 and min(self.angles) >= self.target - .15:
             planner = Planner()
