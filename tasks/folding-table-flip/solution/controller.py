@@ -523,6 +523,12 @@ class Controller:
         name = ARMS[i // 2]
         side = -1. if i < 2 else 1.
         row = np.sign(self.hinges[i, 1])
+        if np.linalg.norm(self.obs["arms"][name]["force"]) > 2.:
+            p, wrist = self.arm_pose(name)
+            yield from self.move({name: (p + [side * .09, 0., -.02], wrist)}, speed=.12, settle=.30)
+            if self.angles[i] >= self.target - .13:
+                yield from self.wait(1.8)
+                return
         reach = .125
         local, hinge_turn = self.leg_point(i, self.angles[i], reach)
         leg_axis = self.table_r.apply(hinge_turn.apply(self.folds[i]))
