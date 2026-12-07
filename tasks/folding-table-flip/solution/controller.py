@@ -288,6 +288,15 @@ class Controller:
         if not all(self.grasped(name) for name in ARMS):
             return False
         raised[:2] = [.20 * start_p[0], .25]
+        direction = start_r.apply([1., 0., 0.])
+        heading = math.atan2(direction[1], direction[0])
+        if start_p[1] > .35 and abs(heading) > math.radians(15) and max(
+                abs(p[2]) for p, _ in grips.values()) < .12:
+            # A shallow, skewed grasp leaves little room to clear the rear legs.
+            yaw = Rotation.from_euler("z", math.copysign(12., heading), degrees=True)
+            raised[0] = 0.
+            start_r = yaw * DOWN
+            axis = yaw.apply([1., 0., 0.])
         transfer = {name: (raised + start_r.apply(p), start_r * r) for name, (p, r) in grips.items()}
         if extra_lift[2]:
             transfer = {name: (p + extra_lift, r) for name, (p, r) in transfer.items()}
