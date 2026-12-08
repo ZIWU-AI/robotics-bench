@@ -1,0 +1,244 @@
+{
+  "reward": 1,
+  "success": true,
+  "problems": [],
+  "completed_cases": [
+    {
+      "case": "right-near",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 23.67500000002203,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": true,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 0.002003920112319549,
+          "last_robot_contact": {
+            "left": 22.07900000001441,
+            "right": 22.052750000014285
+          }
+        },
+        {
+          "attempt": 2,
+          "time": 22.775000000017734,
+          "ended_by": "advance",
+          "passed": true,
+          "failure_reasons": [],
+          "bimanual_lifted": true,
+          "base_violation": false,
+          "baskets": [
+            {
+              "hoop": "right",
+              "time": 22.670742687183917,
+              "position": [
+                2.3426030740541064,
+                -0.04480981627257555,
+                1.05
+              ],
+              "clearance": 0.16317005941098064,
+              "ball": {
+                "position": [
+                  2.342624062606315,
+                  -0.04480959710806067,
+                  1.049977965836681
+                ],
+                "quaternion": [
+                  0.9111109577624544,
+                  0.20788972032157987,
+                  0.10306068636149358,
+                  0.34064230764321857
+                ],
+                "linear_velocity": [
+                  2.8700985363651093,
+                  0.029969849616790018,
+                  -3.013081572461297
+                ],
+                "angular_velocity": [
+                  1.3499061688728178,
+                  -0.23882964599952428,
+                  0.8154200320417326
+                ]
+              },
+              "last_robot_contact": {
+                "left": 22.075250000014393,
+                "right": 22.055000000014296
+              },
+              "fully_below_time": 22.711000000017428
+            }
+          ],
+          "max_penetration_m": 0.0013086317866191216,
+          "last_robot_contact": {
+            "left": 22.075250000014393,
+            "right": 22.055000000014296
+          }
+        }
+      ]
+    },
+    {
+      "case": "left-middle",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 23.67500000002203,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": true,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 0.0022344652124107606,
+          "last_robot_contact": {
+            "left": 22.075500000014394,
+            "right": 22.04975000001427
+          }
+        },
+        {
+          "attempt": 2,
+          "time": 22.775000000017734,
+          "ended_by": "advance",
+          "passed": true,
+          "failure_reasons": [],
+          "bimanual_lifted": true,
+          "base_violation": false,
+          "baskets": [
+            {
+              "hoop": "left",
+              "time": 22.704706310667234,
+              "position": [
+                -2.6335722484717605,
+                0.03399742912175987,
+                1.2
+              ],
+              "clearance": 0.17722007686968608,
+              "ball": {
+                "position": [
+                  -2.633704693480325,
+                  0.03399686550147757,
+                  1.1998670633012447
+                ],
+                "quaternion": [
+                  0.5210392741167775,
+                  -0.020795191400844185,
+                  0.2372094004781294,
+                  0.8196446395647748
+                ],
+                "linear_velocity": [
+                  -3.031517018920724,
+                  -0.01290063322518154,
+                  -3.042771253395881
+                ],
+                "angular_velocity": [
+                  -1.170554452268473,
+                  0.929977159817124,
+                  3.00647029312945
+                ]
+              },
+              "last_robot_contact": {
+                "left": 22.080000000014415,
+                "right": 22.052500000014284
+              },
+              "fully_below_time": 22.74475000001759
+            }
+          ],
+          "max_penetration_m": 0.00018790072551305714,
+          "last_robot_contact": {
+            "left": 22.080000000014415,
+            "right": 22.052500000014284
+          }
+        }
+      ]
+    },
+    {
+      "case": "right-far",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 23.67500000002203,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": true,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 0.0025161201484807383,
+          "last_robot_contact": {
+            "left": 22.065000000014344,
+            "right": 22.054250000014292
+          }
+        },
+        {
+          "attempt": 2,
+          "time": 22.87500000001821,
+          "ended_by": "finish",
+          "passed": true,
+          "failure_reasons": [],
+          "bimanual_lifted": true,
+          "base_violation": false,
+          "baskets": [
+            {
+              "hoop": "right",
+              "time": 22.743020996308594,
+              "position": [
+                2.906206374037724,
+                -0.0474557224679169,
+                1.35
+              ],
+              "clearance": 0.1771401559379046,
+              "ball": {
+                "position": [
+                  2.9069186676821013,
+                  -0.04745166987300404,
+                  1.3493006206778595
+                ],
+                "quaternion": [
+                  -0.28695884292038076,
+                  -0.3997391748104934,
+                  -0.36598944684939816,
+                  0.7898828643454007
+                ],
+                "linear_velocity": [
+                  3.1104022180660076,
+                  0.017696634394208686,
+                  -3.0540087111918877
+                ],
+                "angular_velocity": [
+                  -1.516297806146317,
+                  -1.3084436049550532,
+                  4.5893468530001815
+                ]
+              },
+              "last_robot_contact": {
+                "left": 22.06000000001432,
+                "right": 22.06000000001432
+              },
+              "fully_below_time": 22.783000000017772
+            }
+          ],
+          "max_penetration_m": 0.0013081166817738854,
+          "last_robot_contact": {
+            "left": 22.06000000001432,
+            "right": 22.06000000001432
+          }
+        }
+      ]
+    }
+  ],
+  "entries": 1151,
+  "used": {
+    "actions": 664,
+    "observations": 481,
+    "retry": 3
+  }
+}

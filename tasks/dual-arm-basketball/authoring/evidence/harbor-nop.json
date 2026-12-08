@@ -1,0 +1,39 @@
+{
+  "reward": 0,
+  "success": false,
+  "problems": [
+    "the agent did not call finish; the collector sealed the episode"
+  ],
+  "completed_cases": [
+    {
+      "case": "right-near",
+      "passed": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 0.0,
+          "ended_by": "collector",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 0.0,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        }
+      ]
+    }
+  ],
+  "entries": 1,
+  "used": {
+    "actions": 0,
+    "observations": 0,
+    "retry": 0
+  }
+}

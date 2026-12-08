@@ -1,0 +1,193 @@
+{
+  "reward": 0,
+  "success": false,
+  "problems": [],
+  "completed_cases": [
+    {
+      "case": "right-near",
+      "passed": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 0.04000000000000003,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.098028373470679e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "attempt": 2,
+          "time": 0.04000000000000003,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.098028373470679e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "attempt": 3,
+          "time": 0.04000000000000003,
+          "ended_by": "advance",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.098028373470679e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "left-middle",
+      "passed": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 0.04000000000000003,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.097682621821146e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "attempt": 2,
+          "time": 0.04000000000000003,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.097682621821146e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "attempt": 3,
+          "time": 0.04000000000000003,
+          "ended_by": "advance",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.097682621821146e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "right-far",
+      "passed": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "time": 0.04000000000000003,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.097336873518935e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "attempt": 2,
+          "time": 0.04000000000000003,
+          "ended_by": "retry",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.097336873518935e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "attempt": 3,
+          "time": 0.04000000000000003,
+          "ended_by": "finish",
+          "passed": false,
+          "failure_reasons": [
+            "bimanual_lift_incomplete",
+            "no_designated_basket"
+          ],
+          "bimanual_lifted": false,
+          "base_violation": false,
+          "baskets": [],
+          "max_penetration_m": 9.097336873518935e-05,
+          "last_robot_contact": {
+            "left": null,
+            "right": null
+          }
+        }
+      ]
+    }
+  ],
+  "entries": 36,
+  "used": {
+    "actions": 18,
+    "observations": 9,
+    "retry": 6
+  }
+}

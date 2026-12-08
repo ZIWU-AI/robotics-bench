@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.stl -text
+*.png -text
+*.mp4 -text
