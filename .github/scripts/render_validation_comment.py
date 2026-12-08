@@ -206,7 +206,7 @@ def main() -> int:
         for m in manual:
             lines.append(f"- `{m['path']}` — {m.get('reason', 'non-docker backend')}")
 
-    lines += ["", f"📋 [View run summary for detailed output]({args.run_url})", ""]
+    lines += ["", f"🎬 [Simulation videos and rendering status]({args.run_url}#artifacts) · `simulation-videos-*`", "", f"📋 [View run summary for detailed output]({args.run_url})", ""]
 
     if tasks:
         lines += [

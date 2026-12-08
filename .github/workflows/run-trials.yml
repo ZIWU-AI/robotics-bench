@@ -952,6 +952,14 @@ jobs:
             done
           fi
 
+      - name: Render completed simulation trials
+        if: always()
+        continue-on-error: true
+        uses: ./.github/actions/render-trial-videos
+        with:
+          source-sha: ${{ needs.check-trigger.outputs.pr_sha }}
+          artifact-name: simulation-videos-${{ strategy.job-index }}
+
       - name: Strip answers from oracle output
         if: always()
         # A passing oracle trial is removed outright (pure answer, no diagnostic
@@ -1235,6 +1243,14 @@ jobs:
         with:
           name: trial-single
           path: trial-results/
+
+      - name: Render completed simulation trials
+        if: always()
+        continue-on-error: true
+        uses: ./.github/actions/render-trial-videos
+        with:
+          source-sha: ${{ needs.check-trigger.outputs.pr_sha }}
+          artifact-name: simulation-videos-single
 
       - name: Drop oracle trials before upload
         if: always()
@@ -2097,6 +2113,8 @@ jobs:
 
           echo "" >> comment.md
           cat >> comment.md << LINK
+          🎬 [Simulation videos and rendering status]($RUN_URL#artifacts) · simulation-videos-*
+
           📋 [View GitHub Actions Logs and Artifacts]($RUN_URL)
 
           <sub>Ran against PR head <code>${PR_SHA:0:7}</code>. If that is no longer the PR's head commit, these results predate the latest push — re-run before relying on them.</sub>

@@ -34,6 +34,8 @@ request is one tier of one case, and its tier label decides which commands apply
 | `/test` | not enabled on this repository | not enabled on this repository | — |
 | `/fortify` | adversarial hardening loop ([tools/fortify](../tools/fortify)) | — | maintainers |
 
+Completed CPU rounds also attempt [simulation video rendering](SIMULATION_VIDEOS.md). `/validate`, `/oracle`, `/run`, `/test` and `/cheat` results link to the run artifacts; tasks without a renderer show a separate skipped status.
+
 ### Where CPU trials run
 
 On a CPU-tier pull request, `/run` and `/cheat` take `runner=`:

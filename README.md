@@ -28,6 +28,8 @@ to be fair and verifiable:
 Every case starts with a CPU tier that runs in ordinary Docker containers, and the CPU tier is a complete case on its
 own. An optional GPU tier on the bench's GPU pool will open later ([docs/LADDER.md](docs/LADDER.md)).
 
+Completed rounds can publish simulation MP4s and a separate rendering status. MuJoCo task authors provide the [post-trial render hook](docs/SIMULATION_VIDEOS.md); the PR result links to the run artifacts.
+
 ## Repository
 
 | Path | Content |

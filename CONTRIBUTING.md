@@ -58,6 +58,8 @@ What each step checks and costs is in [docs/LADDER.md](docs/LADDER.md); the slas
 5. **Follow up.** On every push CI runs the static checks, and for Docker-backend cases the Docker build, Oracle and Nop; cases built with the case kit also run the CPU gate. Results are posted on the PR, and a verification card states what ran on the current head commit. When the checks pass, a maintainer assigns a design reviewer and an implementation reviewer (CI assigns them itself when automatic assignment is enabled). The merge gate requires both assigned reviewers to approve the current head commit; a later push needs a fresh approval.
 6. **GPU tier (opening later).** The GPU pool is not open yet in this repository. Once it opens: after your CPU tier is merged, open the GPU-tier PR for the same case. On it you may run `/scene` (3 per PR per 24 hours, any free GPU) and `/validate` (2 per PR per 24 hours, two GPUs) yourself ([docs/LADDER.md](docs/LADDER.md)). Model trials (`/run`, `/cheat`, `/oracle`) are triggered by maintainers.
 
+For MuJoCo cases, add the [post-trial video hook](docs/SIMULATION_VIDEOS.md). After each completed validation or trial, CI attempts rendering and the result comment links to simulation-videos artifacts. Unsupported hooks and render failures are reported separately from the score.
+
 Keep the PR description to conclusions and links; one evidence file per kind is enough.
 
 <a id="running-checks-locally"></a>

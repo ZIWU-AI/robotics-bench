@@ -1,0 +1,54 @@
+name: Trial Video Tests
+on:
+  pull_request:
+    paths:
+      - tools/trial-video/**
+      - .github/actions/render-trial-videos/**
+      - .github/workflows/trial-video-tests.yml
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools/trial-video -p 'test_*.py'
+  pr39-oracle-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Get the exact task from Xiao Cui's PR 39
+        run: |
+          git fetch --depth=1 origin e4bf477c59fc834b2ede30f6ad2d5ffdc855f132
+          mkdir sample
+          git archive e4bf477c59fc834b2ede30f6ad2d5ffdc855f132 tasks/safe-point-button | tar -x -C sample
+      - uses: astral-sh/setup-uv@v4
+      - name: Install the same Harbor version as validation
+        run: uv tool install --python 3.12 harbor==0.23.0
+      - name: Run the original reference controller and verifier
+        run: harbor run -p sample/tasks/safe-point-button --agent oracle --env docker -o harbor-output --job-name pr39-oracle-video
+      - name: Render the completed trial
+        if: always()
+        run: |
+          python3 tools/trial-video/render.py --repo-root sample --jobs-dir harbor-output \
+            --source-sha e4bf477c59fc834b2ede30f6ad2d5ffdc855f132 --output trial-videos --debug \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          python3 - <<'PY'
+          import json
+          records = json.load(open('trial-videos/index.json'))['trials']
+          assert len(records) == 1, records
+          assert records[0]['status'] == 'rendered', records
+          assert records[0]['episode_outcomes_match'] is True, records
+          assert records[0]['episodes'] == 24, records
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr39-simulation-video
+          path: trial-videos/
+          retention-days: 30

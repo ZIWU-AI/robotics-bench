@@ -78,6 +78,8 @@ If you are an agent asked to review a task PR:
 
 [rubrics/task-implementation.toml](rubrics/task-implementation.toml) is the checklist the automated `/review` uses; [REVIEWING.md](REVIEWING.md) has the per-step focus.
 
+Completed Harbor trials have a separate video postprocessor (`tools/trial-video/`); see [docs/SIMULATION_VIDEOS.md](docs/SIMULATION_VIDEOS.md). New MuJoCo tasks should supply its task render hook. Preserve the scored source SHA, render before Oracle pruning, and never execute the hook beside runner credentials.
+
 ## Platform code and task code
 
 | Path | Owner | Notes |

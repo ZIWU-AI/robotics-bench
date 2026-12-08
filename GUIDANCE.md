@@ -10,6 +10,8 @@ the benchmark. The technical contract is specified in [docs/CASE.md](docs/CASE.m
 [CONTRIBUTING.md](CONTRIBUTING.md). The key words MUST, MUST NOT, SHOULD and MAY are used in their usual normative
 sense.
 
+Completed trials are followed by [video rendering](docs/SIMULATION_VIDEOS.md). Authors provide the scene-specific hook; the platform runs it in isolation and publishes the video and source/run provenance separately from the score.
+
 ## 1. Roles
 
 | | Contributes | Does not |

@@ -62,6 +62,10 @@ Reviewers Assigned
     classDef trials fill:#fff3cd,stroke:#856404
 ```
 
+## Simulation videos
+
+Every completed Harbor trial is eligible for a separate post-processing render in automatic validation, `/validate`, `/oracle`, `/run`, `/test` and `/cheat`. The shared action uploads `simulation-videos-*` with MP4s and an index of rendered, failed or unsupported trials; result comments link to the artifacts. Rendering never changes the simulation score. Task hook, container boundary, provenance and the PR #39 compatibility replay are documented in [docs/SIMULATION_VIDEOS.md](docs/SIMULATION_VIDEOS.md). `trial-video-tests.yml` tests the platform helper and renders the original PR #39 Oracle with a read-only token and no provider secrets.
+
 ## Fork PRs
 
 All PRs from forks use a secure checkout flow:

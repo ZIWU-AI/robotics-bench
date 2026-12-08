@@ -28,6 +28,7 @@ SHORT_SHA = os.environ.get("SHORT_SHA", "")
 SHA_LINK = os.environ.get("SHA_LINK", "")
 
 FOOTER = (
+    f"\n🎬 [Simulation videos and rendering status]({RUN_URL}#artifacts) · `simulation-videos-*`\n"
     f'\n<sub><a href="{RUN_URL}">Ran</a> on <a href="{SHA_LINK}"><code>{SHORT_SHA}</code></a>. '
     "Runs on <code>/oracle</code> only — this does not update the <code>Validation</code> "
     "comment or any required check. Use <code>/validate</code> for the full execution gate.</sub>\n"
