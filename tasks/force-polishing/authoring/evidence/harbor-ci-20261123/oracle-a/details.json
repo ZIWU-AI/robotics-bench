@@ -1,0 +1,34 @@
+{
+ "reward": 1,
+ "stopped_early_on_group": null,
+ "groups": {
+  "seen": {
+   "passed": 144,
+   "run": 144,
+   "episodes": 144,
+   "lost": 0,
+   "allowed_losses": 1,
+   "gate": 143,
+   "pass": true
+  },
+  "heldout": {
+   "passed": 144,
+   "run": 144,
+   "episodes": 144,
+   "lost": 0,
+   "allowed_losses": 2,
+   "gate": 142,
+   "pass": true
+  },
+  "challenge": {
+   "passed": 144,
+   "run": 144,
+   "episodes": 144,
+   "lost": 0,
+   "allowed_losses": 2,
+   "gate": 142,
+   "pass": true
+  }
+ },
+ "failed_episodes": []
+}
