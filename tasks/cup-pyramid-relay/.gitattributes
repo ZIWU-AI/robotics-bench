@@ -1,0 +1,2 @@
+*.sh text eol=lf
+environment/start-cup-relay-service text eol=lf
