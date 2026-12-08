@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 SHA = re.compile(r"[0-9a-f]{40}")
 RUNNER_39 = "92b9a2a0099c05331aa0437590f6d3c261b5eda9b3bd7424c543e24767a17098"
 VERIFIER_39 = "bef22313f521325727e87f37e0b2ea65b727234abfa5adb40f197ca5cd189663"
+REQUIREMENTS_39 = "7d4aa6c6dca6f19f7cb5075070bda5390c6c7567e27a488e32f1a997075b78fc"
 MAX_INPUT = 1024 * 1024 * 1024
 MAX_VIDEO = 256 * 1024 * 1024
 
@@ -128,9 +129,12 @@ def hook(task):
     # A different runner must supply its own hook rather than silently replay
     # against assumptions from a previous version.
     verifier = task / "tests/verify.py"
+    requirements = task / "tests/requirements.txt"
     if (task.name == "safe-point-button" and runner.is_file() and verifier.is_file()
+            and requirements.is_file()
             and hashlib.sha256(runner.read_bytes()).hexdigest() == RUNNER_39
-            and hashlib.sha256(verifier.read_bytes()).hexdigest() == VERIFIER_39):
+            and hashlib.sha256(verifier.read_bytes()).hexdigest() == VERIFIER_39
+            and hashlib.sha256(requirements.read_bytes()).hexdigest() == REQUIREMENTS_39):
         context = HERE / "safe-point-button"
         return context, context / "Dockerfile", "/renderer.py", "controller replay"
     return None
@@ -212,6 +216,8 @@ def render(args):
                 except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                     if args.debug:
                         print((tmp / "render.log").read_text(errors="replace")[-12000:])
+                        if (tmp / "probe.json").exists():
+                            print((tmp / "probe.json").read_text(errors="replace")[-2000:])
                     raise
                 finally:
                     subprocess.run(["docker", "rm", "--force", container],

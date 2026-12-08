@@ -29,7 +29,7 @@ jobs:
           git archive e4bf477c59fc834b2ede30f6ad2d5ffdc855f132 tasks/safe-point-button | tar -x -C sample
       - uses: astral-sh/setup-uv@v4
       - name: Install the same Harbor version as validation
-        run: uv tool install --python 3.11 harbor==0.23.0
+        run: uv tool install --python 3.12 harbor==0.23.0
       - name: Run the original reference controller and verifier
         run: harbor run -p sample/tasks/safe-point-button --agent oracle --env docker -o harbor-output --job-name pr39-oracle-video
       - name: Render the completed trial
