@@ -728,6 +728,15 @@ jobs:
           name: execution-${{ strategy.job-index }}
           path: validation-results/
 
+      - name: Render completed simulation trials
+        if: always()
+        continue-on-error: true
+        uses: ./base/.github/actions/render-trial-videos
+        with:
+          infrastructure: base
+          source: pr
+          artifact-name: simulation-videos-${{ strategy.job-index }}
+
       - name: Strip answers from the oracle job before upload
         if: always()
         # A passing oracle is removed outright; a failing one keeps its verifier

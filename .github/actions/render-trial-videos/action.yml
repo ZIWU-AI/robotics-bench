@@ -1,0 +1,37 @@
+name: Render completed simulation trials
+description: Render each completed trial without exposing runner credentials to task hooks.
+inputs:
+  infrastructure:
+    description: Checkout holding the trusted platform scripts
+    default: .
+  source:
+    description: Checkout holding the exact task source used by the trial
+    default: .
+  source-sha:
+    description: Pinned task commit; empty uses HEAD of the source checkout
+    default: ''
+  artifact-name:
+    description: Unique name within the workflow run
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Render each completed trial
+      shell: bash
+      env:
+        VIDEO_INFRA: ${{ inputs.infrastructure }}
+        VIDEO_SOURCE: ${{ inputs.source }}
+        VIDEO_SHA: ${{ inputs.source-sha }}
+      run: |
+        if [ -z "$VIDEO_SHA" ]; then VIDEO_SHA=$(git -C "$VIDEO_SOURCE" rev-parse HEAD); fi
+        python3 "$VIDEO_INFRA/tools/trial-video/render.py" \
+          --repo-root "$VIDEO_SOURCE" --jobs-dir harbor-output \
+          --source-sha "$VIDEO_SHA" --output trial-videos \
+          --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+    - name: Upload videos and rendering index
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: trial-videos/
+        if-no-files-found: warn
+        retention-days: 30

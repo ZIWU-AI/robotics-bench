@@ -517,6 +517,15 @@ jobs:
           name: oracle-results-${{ strategy.job-index }}
           path: oracle-results/
 
+      - name: Render completed simulation trials
+        if: always()
+        continue-on-error: true
+        uses: ./base/.github/actions/render-trial-videos
+        with:
+          infrastructure: base
+          source: pr
+          artifact-name: simulation-videos-${{ strategy.job-index }}
+
       - name: Upload harbor jobs
         if: always()
         uses: actions/upload-artifact@v4

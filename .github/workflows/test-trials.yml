@@ -294,6 +294,14 @@ jobs:
             if grep -rqF -- "$KEY" harbor-output; then echo "::error::key still present after redaction"; rm -rf harbor-output; fi
           fi
 
+      - name: Render completed simulation trials
+        if: always()
+        continue-on-error: true
+        uses: ./.github/actions/render-trial-videos
+        with:
+          source-sha: ${{ needs.check-trigger.outputs.pr_sha }}
+          artifact-name: simulation-videos-${{ strategy.job-index }}
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -554,6 +562,7 @@ jobs:
               echo "$SKIPPED" | jq -r '.[] | "- `" + .task + "`: " + .reason'
             fi
             echo
+            echo "🎬 [Simulation videos and rendering status]($RUN_URL#artifacts) · simulation-videos-*"
             echo "📋 [Actions logs]($RUN_URL) · PR head \`${PR_SHA:0:7}\`"
           } > comment.md
           cat comment.md

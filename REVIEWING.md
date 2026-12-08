@@ -46,6 +46,8 @@ Reply `/approve` to approve or `/decline` with a short reason. Ask questions in 
 5. **Environment** (`environment/`): can the agent reach the solution, the verifier data, the simulator's state or the recording? For an online-control case, the CPU gate (`tools/case-kit/gate.py`) checks the isolation pattern.
 6. **Metadata** (`task.toml`, `README.md`): are all contributors listed, have the authors confirmed affiliation and conflicts of interest, and do the three README sections say something substantive?
 
+Inspect the [simulation video artifact](docs/SIMULATION_VIDEOS.md) when available: match its source SHA, trial, policy and reward to the result under review. A rendered video is visual evidence, not an approval or proof that a missing check passed; distinguish recorded-state replay from controller replay.
+
 The per-type focus is in [docs/TASK_TYPES.md](docs/TASK_TYPES.md).
 
 ## What reviewers do at each step

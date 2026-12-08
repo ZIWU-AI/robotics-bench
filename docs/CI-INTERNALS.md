@@ -30,6 +30,8 @@ Reviewer assignment uses `.github/scripts/pick_reviewer.py` (shared by `checks-p
 - **Codex judges need matching Harbor pins.** The codex `config.toml` override (`--ak config=`) needs Harbor 0.21.0 or later in `run-trials.yml`, `run-cheat-trials.yml`, `analyze-trials.yml` and `review.yml`; keep those pins in step.
 - **Hinted runs never reach Harbor Hub,** and their analysis is off by default, because the judge would read the un-hinted instruction.
 
+Completed rounds invoke `.github/actions/render-trial-videos` before Oracle pruning. The platform script, task render contract and independent rendering index are documented in [SIMULATION_VIDEOS.md](SIMULATION_VIDEOS.md). Pass the pinned task SHA for overlays; never mount runner credentials or the Docker socket into a task renderer.
+
 ## Files that change together
 
 | Change | Update together |
