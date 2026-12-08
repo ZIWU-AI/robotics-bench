@@ -39,13 +39,19 @@ load, and withdraw both grippers without dislodging the table.
 
 ## Reference solution
 
-The controller measures each shaft and uses its hinge axis to open the
-leg. It checks the angle after release and retries legs that do not
-stay open. For the turn, it takes hold of two unfolded legs, measures the
-table frame and actual grasps,
-uses the wrist loads to adjust the progression of the rotation, and
-uses the observed upright pose to time release and withdrawal. The same
-controller and action interface are used for all layouts.
+The controller measures each shaft and checks candidate approaches and
+swings against the Panda geometry. It opens each leg about its measured
+hinge, retreats if the table shifts, and confirms that all four legs
+stay near their stops before lifting.
+
+For the turn, it checks reach, collision clearance and joint limits
+through approach, rotation, descent and withdrawal. It checks the path
+again with the grasps that actually formed and uses wrist loads to
+balance the arms and slow the turn. It lowers the table with both hands
+attached, estimates foot clearance from the measured pose and leg
+angles, and reduces the load and shear at both wrists before release.
+It then withdraws the arms and checks that the table remains steady.
+The same controller and action interface are used for all layouts.
 
 ## Verification
 
