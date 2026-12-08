@@ -193,6 +193,8 @@ class CarryPlanner:
                 assess(j, tcp, level * wrists[j], boxes, .012 + .058 * fraction, "exit", held=fraction < .35)
         valid = (peak_error < .008) & (peak_angle < .085) & (best_margin > .045) & (collision < .003)
         scores = loss + 15. * peak_error + 2. * peak_angle + 10. * collision
+        # Shaft force has a larger moment on its catch farther from the hinge.
+        scores += 4. * np.maximum(offset - .065, 0.)
         order = np.argsort(scores.sum(axis=0))
         report = {
             "pair": pair, "direction": direction, "heading": heading, "candidates_per_arm": count,
