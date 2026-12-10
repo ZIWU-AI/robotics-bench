@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:robotics-bench:evaluation:0.1.0:attempts",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "kind": {
+      "enum": [
+        "synthetic-example",
+        "benchmark-release"
+      ]
+    },
+    "release_id": {
+      "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+    },
+    "manifest_sha256": {
+      "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/digest"
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+          },
+          "slot_id": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+          },
+          "system_id": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+          },
+          "case_id": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/case_id"
+          },
+          "condition_id": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+          },
+          "repeat": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "task_commit": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/revision"
+          },
+          "platform_commit": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/revision"
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "trial_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "scored",
+              "invalid_infrastructure",
+              "not_run"
+            ]
+          },
+          "reward": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "replaces_attempt_id": {
+            "anyOf": [
+              {
+                "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification_review": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "reviewer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "evidence": {
+                    "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/uri"
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "reviewer",
+                  "evidence",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "agent_wall_time_sec": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "token_usage": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cost_usd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unavailable_reason": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pricing": {
+                "type": "object",
+                "properties": {
+                  "as_of": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "currency": {
+                    "const": "USD"
+                  },
+                  "source": {
+                    "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/uri"
+                  },
+                  "treatment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "as_of",
+                  "currency",
+                  "source",
+                  "treatment"
+                ],
+                "additionalProperties": false
+              },
+              "provisioning_wall_time_sec": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verifier_wall_time_sec": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "adaptation_wall_time_sec": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "agent_wall_time_sec",
+              "token_usage",
+              "cost_usd",
+              "unavailable_reason"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "cost_usd": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "pricing"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "agent_wall_time_sec": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unavailable_reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "token_usage": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unavailable_reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "cost_usd": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unavailable_reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/artifact"
+            },
+            "minItems": 0
+          },
+          "video": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "rendered",
+                  "failed",
+                  "skipped",
+                  "not_attempted"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "recorded-state-replay",
+                  "controller-replay",
+                  null
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "uri": {
+                "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/uri"
+              },
+              "sha256": {
+                "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/digest"
+              }
+            },
+            "required": [
+              "status",
+              "mode",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "rendered"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "uri",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "enum": [
+                        "recorded-state-replay",
+                        "controller-replay"
+                      ]
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "budget_profile_id": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/id"
+          },
+          "runtime_container": {
+            "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/image"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "slot_id",
+          "system_id",
+          "case_id",
+          "condition_id",
+          "repeat",
+          "task_commit",
+          "platform_commit",
+          "run_id",
+          "trial_id",
+          "started_at",
+          "finished_at",
+          "status",
+          "reward",
+          "reason",
+          "replaces_attempt_id",
+          "classification_review",
+          "usage",
+          "artifacts",
+          "video"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "scored"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reward": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "started_at": {
+                  "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+                },
+                "finished_at": {
+                  "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+                },
+                "reason": {
+                  "enum": [
+                    "success",
+                    "task_failure",
+                    "agent_timeout",
+                    "agent_error",
+                    "policy_abort",
+                    "integrity_failure"
+                  ]
+                },
+                "classification_review": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "reward": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "invalid_infrastructure"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classification_review": {
+                  "type": "object",
+                  "properties": {
+                    "reviewer": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence": {
+                      "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/uri"
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "reviewer",
+                    "evidence",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "started_at": {
+                  "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+                },
+                "finished_at": {
+                  "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_run"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "started_at": {
+                  "type": "null"
+                },
+                "finished_at": {
+                  "type": "null"
+                },
+                "classification_review": {
+                  "type": "null"
+                },
+                "replaces_attempt_id": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "expected_accounting": {
+      "type": "object",
+      "description": "Synthetic-fixture annotations only; not an authoritative score or approval."
+    }
+  },
+  "required": [
+    "spec_version",
+    "kind",
+    "release_id",
+    "manifest_sha256",
+    "attempts"
+  ],
+  "additionalProperties": false
+}

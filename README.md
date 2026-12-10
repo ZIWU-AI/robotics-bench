@@ -35,8 +35,10 @@ Completed rounds can publish simulation MP4s and a separate rendering status. Mu
 The [90-day plan](docs/ROADMAP_90_DAYS.md) breaks the first research release into owned roles, dependencies,
 deliverables and acceptance gates. [Evaluation Specification v0.1](docs/EVALUATION_V0_1.md) defines comparable
 tracks, frozen experiment identities, failure accounting, family-level aggregation, uncertainty and evidence.
-It is a proposed release contract with implementation tracked in the plan; current task submission and CI rules
-continue to apply. The included examples are synthetic, not benchmark results.
+It is a proposed release contract with implementation tracked in the plan. The
+[EVAL-02 validator](tools/evaluation/README.md) implements versioned data schemas, cross-file checks and optional
+local source/evidence verification, tested by the Evaluation Validator workflow. Task admission and binary rewards
+retain their current rules. The included examples are synthetic, not benchmark results.
 
 ## Repository
 
@@ -44,6 +46,7 @@ continue to apply. The included examples are synthetic, not benchmark results.
 |---|---|
 | `tasks/<case>/` | Cases |
 | `tools/case-kit/` | The robot-independent case kit, the CPU gate and the example case |
+| `tools/evaluation/` | Versioned release/attempt schemas, offline validator and tests |
 | `tools/isaac-remote/` | The GPU-pool runner, scene check and grant logic |
 | `ci_checks/` | Static checks run on every task pull request |
 | `docs/` | Contract, task format, tiers, commands, assets |

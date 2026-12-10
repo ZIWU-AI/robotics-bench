@@ -43,6 +43,7 @@ Pass `--repo <owner>/<name>` to each command (or `cd` into a clone of the target
 | [Cheat Trials](#cheat-trials) | Adversarial reward-hack detection | `/cheat` |
 | [Harbor Hub uploads](#harbor-hub-uploads) | Upload agent + judge rollouts to Hub; link from PR comments | `/run`, `/cheat`, `/analyze`, `/review` |
 | [Case Gate](#case-gate) | The CPU gate of an online-control case: isolation, call envelope, Nop 0, Oracle 1, recording and replay | Auto on every push of a task built with `tools/case-kit` |
+| [Evaluation Validator](#research-benchmark-release-validation) | Versioned release-data/schema, local provenance and CLI tests; synthetic-example validation | Plain PR on evaluation paths / main push / manual |
 | [Verification Card](#verification-card) | One comment stating what ran on the current head commit | Auto |
 | [Canary](#canary) | Stamps the canary into PR/issue/discussion bodies and every bot comment | Auto on create/edit + sweep every 20 min / `workflow_dispatch` |
 
@@ -66,13 +67,21 @@ Reviewers Assigned
 
 Every completed Harbor trial is eligible for a separate post-processing render in automatic validation, `/validate`, `/oracle`, `/run`, `/test` and `/cheat`. The shared action uploads `simulation-videos-*` with MP4s and an index of rendered, failed or unsupported trials; result comments link to the artifacts. Rendering never changes the simulation score. Task hook, container boundary, provenance and the PR #39 compatibility replay are documented in [docs/SIMULATION_VIDEOS.md](docs/SIMULATION_VIDEOS.md). `trial-video-tests.yml` tests the platform helper and renders the original PR #39 Oracle with a read-only token and no provider secrets.
 
-## Research benchmark releases (planned)
+## Research benchmark release validation
 
 [Evaluation Specification v0.1](docs/EVALUATION_V0_1.md) defines a proposed release contract, including complete
 attempt accounting, aggregation, uncertainty and archived evidence. The [90-day plan](docs/ROADMAP_90_DAYS.md)
-tracks its implementation. No release validator, campaign command, statistics workflow or publication gate is
-added by these documents. Current `/run`, validation and merge checks keep their existing behavior; their results
-are inputs to a future release pipeline, not proof that the release contract has passed.
+tracks its implementation. [EVAL-02](tools/evaluation/README.md) provides offline manifest/attempt schemas and a CLI
+that distinguishes format/consistency checks from optional local Git and artifact-byte verification.
+
+`.github/workflows/evaluation-validator.yml` runs its unit, provenance and CLI tests plus validation of the unchanged
+synthetic examples on Python 3.9 and 3.13. It uses plain `pull_request`, read-only permissions, no secrets, no model
+providers and no GPU pool. Its path filters cover `tools/evaluation/`, the v0.1 examples/specification and itself.
+This is a platform test workflow, not an entry in the task static `CHECKS` array or a new case-admission requirement.
+
+The validator's `--publication` mode checks EVAL-02 input prerequisites only and always reports release approval as
+not evaluated. Campaign execution, statistics, independent reproduction and final publication review remain tracked
+work. Existing task command results and a passing validator job do not establish that all release gates have passed.
 
 ## Fork PRs
 

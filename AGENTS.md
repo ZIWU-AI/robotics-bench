@@ -39,6 +39,7 @@ Robotics-Bench evaluates AI agents on robotics tasks. Each task (a *case*) is a 
 | [GUIDANCE.md](GUIDANCE.md) | The bench, the case, the tiers and the submission path in one place |
 | [docs/ROADMAP_90_DAYS.md](docs/ROADMAP_90_DAYS.md) | First research-release plan: work IDs, roles, dependencies, milestones and acceptance evidence |
 | [docs/EVALUATION_V0_1.md](docs/EVALUATION_V0_1.md) | Proposed release contract, synthetic examples and report template; implementation is tracked separately |
+| [tools/evaluation/README.md](tools/evaluation/README.md) | EVAL-02 data schemas, offline validator, optional local verification and tests |
 | [docs/CASE.md](docs/CASE.md) | What a case contains and the contract every online-control case meets |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Proposal, PR, checks, review, merge, GPU access |
 | [docs/TASK_TYPES.md](docs/TASK_TYPES.md) | The task types and what each one submits |
@@ -83,9 +84,12 @@ If you are an agent asked to review a task PR:
 Completed Harbor trials have a separate video postprocessor (`tools/trial-video/`); see [docs/SIMULATION_VIDEOS.md](docs/SIMULATION_VIDEOS.md). New MuJoCo tasks should supply its task render hook. Preserve the scored source SHA, render before Oracle pruning, and never execute the hook beside runner credentials.
 
 The proposed research-release contract in `docs/EVALUATION_V0_1.md` does not change case admission, `task.toml`,
-binary rewards or current CI. Track release implementation in `docs/ROADMAP_90_DAYS.md`. Preserve the distinction
+binary rewards or task-admission checks. `tools/evaluation/` implements EVAL-02 and has a separate read-only platform
+test workflow. Track release implementation in `docs/ROADMAP_90_DAYS.md`. Preserve the distinction
 between agent-online-control, agent-offline-submission and fixed-policy tracks, and never describe synthetic
 examples or historical runs with missing evidence as a conforming release.
+The validator never executes case code or downloads evidence. Keep its schema/consistency verdict distinct from
+optional source/evidence checks and final release approval. Tests must preserve the unchanged v0.1 examples.
 
 ## Platform code and task code
 
@@ -93,6 +97,7 @@ examples or historical runs with missing evidence as a conforming release.
 | --- | --- | --- |
 | `tasks/` | Task authors | Changed only through task PRs |
 | `tools/case-kit/` | Platform | The case contract in code: recording, call envelope, launcher and collector helpers, verifier helpers, `gate.py` (the CPU gate), `sync.py`, and a complete example case |
+| `tools/evaluation/` | Platform | Versioned evaluation data schemas, offline manifest/attempt validator, local provenance checks and tests |
 | `tools/isaac-remote/` | Platform | GPU tier: preflight, deploy, acceptance, scene check, trials, GPU grant |
 | `tools/isaac-model-comparison/` | Platform | Agent image, model routes and host requirements used by the GPU tier workflows |
 | `tools/qoder-harbor/` | Platform | Harbor adapter for the Qoder CLI agent |
@@ -128,6 +133,10 @@ python3 -m unittest discover -s tools/isaac-remote -p 'test_*.py'
 ```
 
 ### Test tasks
+
+For evaluation-validator changes, install `tools/evaluation/requirements.txt` in an isolated Python environment and
+run `python -m unittest discover -s tools/evaluation/tests -v`. Its independent platform workflow is documented in
+`TASK_REVIEW_AUTOMATION.md`; it does not add a static check or a negative task fixture to task CI.
 
 `ci_checks/test-tasks/` holds intentionally broken tasks for CI regression testing: `fail-static-*` each fail one static check, `fail-validate-*` one `/validate` runtime check, `fail-rubric-*` one criterion of `rubrics/task-implementation.toml`, and `fail-analysis-*` one `harbor analyze` check. `labels.json` records which criterion each rubric task plants.
 

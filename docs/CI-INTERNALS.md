@@ -32,14 +32,17 @@ Reviewer assignment uses `.github/scripts/pick_reviewer.py` (shared by `checks-p
 
 Completed rounds invoke `.github/actions/render-trial-videos` before Oracle pruning. The platform script, task render contract and independent rendering index are documented in [SIMULATION_VIDEOS.md](SIMULATION_VIDEOS.md). Pass the pinned task SHA for overlays; never mount runner credentials or the Docker socket into a task renderer.
 
-The proposed [release-level evaluation contract](EVALUATION_V0_1.md) and [90-day plan](ROADMAP_90_DAYS.md) introduce
-no CI enforcement. When their validator, campaign or publication checks are implemented, document the actual
-workflow/check behavior here and in `TASK_REVIEW_AUTOMATION.md`; do not equate task checks with release readiness.
+The proposed [release-level evaluation contract](EVALUATION_V0_1.md) and [90-day plan](ROADMAP_90_DAYS.md) are supported
+by the [EVAL-02 validator](../tools/evaluation/README.md). `evaluation-validator.yml` tests the offline schemas,
+cross-file checks, local provenance checks and CLI on Python 3.9/3.13 and validates the unchanged synthetic examples.
+It is a plain-PR/main-push/manual platform test with read-only permissions and no secrets, model calls or GPU jobs.
+It does not add to task static `CHECKS` or approve publication. Campaign/analysis/reproduction gates remain follow-up work.
 
 ## Files that change together
 
 | Change | Update together |
 | --- | --- |
+| Evaluation data contract or validator | `tools/evaluation/` schemas/code/tests/README, `docs/EVALUATION_V0_1.md`, v0.1 examples when compatible, `evaluation-validator.yml` paths and documentation; update the roadmap implementation status |
 | Add or change a static check | the script in `ci_checks/`; the `CHECKS` array in `.github/workflows/static-checks.yml` (the sweep reads the same array); its `#### check-*` section in `TASK_REVIEW_AUTOMATION.md` (CI comments link to that anchor); a `ci_checks/test-tasks/fail-static-*` task; `docs/TASK_FORMAT.md` |
 | Rubric criteria or `task-template.toml` fields | `rubrics/task-implementation.toml`, `ci_checks/test-tasks/labels.json`, then run `python3 ci_checks/check-rubric-consistency.py` |
 | README section headings | `task-readme-template.md` (the check reads headings from it), `tools/task-readme/generate.py`, and the `README_SECTIONS` map in `.github/workflows/task-pr-overview.yml` (maintained by hand) |

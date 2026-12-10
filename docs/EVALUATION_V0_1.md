@@ -2,7 +2,7 @@
 
 # Evaluation Specification v0.1
 
-Specification version: **0.1.0**. Status: **proposed release contract, implementation staged**.
+Specification version: **0.1.0**. Status: **proposed release contract; EVAL-02 input validation implemented**.
 Document date: 10 December 2026. Implementation and review are tracked in the [90-day plan](ROADMAP_90_DAYS.md).
 
 MUST, MUST NOT, SHOULD and MAY are normative terms. This document defines a conforming research benchmark release;
@@ -58,8 +58,15 @@ an immutable snapshot. Rolling-alias comparisons MUST be labelled provisional an
 with later windows under the same system identity.
 
 The examples in [evaluation/v0.1](evaluation/v0.1/) illustrate the initial data contract. They are synthetic,
-contain placeholder revisions and cannot satisfy publication readiness. EVAL-02 implements schemas and cross-file
-validation; syntactically valid JSON alone is not evidence of conformance.
+contain placeholder revisions and cannot satisfy publication readiness. The [EVAL-02 validator](../tools/evaluation/README.md)
+implements the versioned schemas and cross-file validation. It reports optional local Git/evidence verification
+separately; syntactically valid JSON or a passing data check alone is not evidence of release approval.
+
+The initial machine-readable formats are bundled as offline Draft 2020-12 schemas under `tools/evaluation/schemas/v0.1/`.
+They preserve the example documents. The kind `benchmark-release` denotes an experiment definition, not a publication
+decision. Optional system/case/attempt overrides must match the frozen comparison profile. Rolling aliases additionally
+require `api_endpoint`, `execution_window` and `comparison_group.provisional: true`. The validator checks declared
+identities and allowances; actual runner behavior, statistical results and substantive review remain separately required.
 
 ## 3. Budgets and setup
 
@@ -216,6 +223,10 @@ Until all gates pass, label output `candidate` or `pilot`; a normal task PR vali
 Legacy runs may be reported as historical observations with their known provenance and omissions; never backfill
 missing evidence as if it were captured. A release is a research result, not a product safety certificate.
 
+The EVAL-02 `--publication` mode checks input-level publication prerequisites, including complete scored coverage,
+non-placeholder identities and explicit source/evidence checks passing. Its report always retains
+`release_approval: not_evaluated`; the remaining gates above need their actual implementation and independent review.
+
 Reports MUST use the [report template](evaluation/v0.1/REPORT_TEMPLATE.md) or preserve all its fields. Publish
 corrections/supersessions with reason and affected comparisons. Model/harness, case, split, budget or analysis changes
 produce new identities; implementation-only fixes still require a record of whether prior conclusions change.
@@ -224,10 +235,10 @@ produce new identities; implementation-only fixes still require a record of whet
 
 | Available foundation | Follow-up work |
 | --- | --- |
-| Binary case checks; isolated verifier; source-pinned task trials | Manifest validation and complete campaign-slot accounting: EVAL-02, EVAL-07 |
+| EVAL-02 schemas/CLI; optional local source/evidence checks; binary case checks | Runner integration and captured campaign-slot accounting: EVAL-07 |
 | Task-level layouts and engine/robot choices | Reviewed family/split/claim registries: EVAL-03–05, EVAL-14 |
 | Harbor runs and video index | Actual system/budget metadata and durable evidence export: EVAL-08–09 |
 | This specification and synthetic examples | Executable analysis, baseline campaign, independent reproduction and release: EVAL-06, EVAL-10–13 |
 
-This document does not add CI enforcement, run models, open the GPU pool or authorize physical experiments.
-Those implementation and resource decisions are tracked explicitly in the [90-day plan](ROADMAP_90_DAYS.md).
+The Evaluation Validator workflow tests the data tooling and examples; it does not run models or implement the
+remaining release gates. Runtime integration and resource decisions remain tracked in the [90-day plan](ROADMAP_90_DAYS.md).

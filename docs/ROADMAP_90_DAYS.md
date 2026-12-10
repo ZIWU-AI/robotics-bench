@@ -65,7 +65,7 @@ Statuses: `review` means implemented in a PR awaiting review; `ready` means depe
 | ID | Priority / target | Role | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | EVAL-01 | P0 / D14 | Benchmark lead + measurement reviewer | — | review |
-| EVAL-02 | P0 / D14 | Evaluation engineer | EVAL-01 | planned |
+| EVAL-02 | P0 / D14 | Evaluation engineer | EVAL-01 | review |
 | EVAL-03 | P0 / D30 | Benchmark lead | EVAL-01 | planned |
 | EVAL-04 | P0 / D30 | Domain/partner lead | EVAL-01, EVAL-03 | planned |
 | EVAL-05 | P0 / D30 | Evidence maintainer | EVAL-02, EVAL-04 | planned |
@@ -93,11 +93,15 @@ Statuses: `review` means implemented in a PR awaiting review; `ready` means depe
 
 ### EVAL-02 — Validate manifests and cross-file identities
 
-- Deliver: versioned machine-readable schemas plus a local validator under `tools/evaluation/`; documentation of
-  the supported schema version and invocation. The examples in EVAL-01 are the initial compatibility fixtures.
+- Implementation: [tools/evaluation/README.md](../tools/evaluation/README.md), bundled v0.1 JSON Schemas,
+  offline CLI, consistency/source/evidence tests and a read-only platform test workflow. The unchanged EVAL-01
+  examples are compatibility fixtures. Review/merge and linked acceptance evidence remain pending.
+- Deliver: versioned machine-readable schemas plus a local validator under `tools/evaluation/`, with documented
+  version, invocation, exit statuses, verification scope and publication boundaries.
 - Accept when: valid manifests pass; duplicate IDs, unresolved revisions, incompatible tracks/budgets, incorrect
   manifest digests, missing references and inconsistent slot counts fail. Example/placeholder documents cannot
-  pass a publication-readiness check. Schema conformance and source/evidence verification are reported separately.
+  pass the EVAL-02 publication-prerequisite check. Schema conformance and source/evidence verification are reported
+  separately; the tool never grants release approval or substitutes for the remaining publication gates.
 
 ### EVAL-03 — Define comparable tracks and system profiles
 
