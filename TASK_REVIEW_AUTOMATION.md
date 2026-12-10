@@ -66,6 +66,14 @@ Reviewers Assigned
 
 Every completed Harbor trial is eligible for a separate post-processing render in automatic validation, `/validate`, `/oracle`, `/run`, `/test` and `/cheat`. The shared action uploads `simulation-videos-*` with MP4s and an index of rendered, failed or unsupported trials; result comments link to the artifacts. Rendering never changes the simulation score. Task hook, container boundary, provenance and the PR #39 compatibility replay are documented in [docs/SIMULATION_VIDEOS.md](docs/SIMULATION_VIDEOS.md). `trial-video-tests.yml` tests the platform helper and renders the original PR #39 Oracle with a read-only token and no provider secrets.
 
+## Research benchmark releases (planned)
+
+[Evaluation Specification v0.1](docs/EVALUATION_V0_1.md) defines a proposed release contract, including complete
+attempt accounting, aggregation, uncertainty and archived evidence. The [90-day plan](docs/ROADMAP_90_DAYS.md)
+tracks its implementation. No release validator, campaign command, statistics workflow or publication gate is
+added by these documents. Current `/run`, validation and merge checks keep their existing behavior; their results
+are inputs to a future release pipeline, not proof that the release contract has passed.
+
 ## Fork PRs
 
 All PRs from forks use a secure checkout flow:

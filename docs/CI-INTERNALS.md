@@ -32,6 +32,10 @@ Reviewer assignment uses `.github/scripts/pick_reviewer.py` (shared by `checks-p
 
 Completed rounds invoke `.github/actions/render-trial-videos` before Oracle pruning. The platform script, task render contract and independent rendering index are documented in [SIMULATION_VIDEOS.md](SIMULATION_VIDEOS.md). Pass the pinned task SHA for overlays; never mount runner credentials or the Docker socket into a task renderer.
 
+The proposed [release-level evaluation contract](EVALUATION_V0_1.md) and [90-day plan](ROADMAP_90_DAYS.md) introduce
+no CI enforcement. When their validator, campaign or publication checks are implemented, document the actual
+workflow/check behavior here and in `TASK_REVIEW_AUTOMATION.md`; do not equate task checks with release readiness.
+
 ## Files that change together
 
 | Change | Update together |

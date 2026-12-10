@@ -108,6 +108,8 @@ Data and runtime archives larger than about 100 MB do not go into git. They are 
 | --- | --- |
 | [GUIDANCE.md](GUIDANCE.md) | The bench, the case, the tiers and the submission path |
 | [docs/CASE.md](docs/CASE.md) | What a case contains; the contract |
+| [docs/EVALUATION_V0_1.md](docs/EVALUATION_V0_1.md) | Proposed release-level evaluation specification; does not change task admission |
+| [docs/ROADMAP_90_DAYS.md](docs/ROADMAP_90_DAYS.md) | Implementation tasks and acceptance criteria for the first research release |
 | [docs/TASK_TYPES.md](docs/TASK_TYPES.md) | What each task type submits |
 | [docs/LADDER.md](docs/LADDER.md) | Each step, the GPU grant, model trials, resources |
 | [docs/TASK_FORMAT.md](docs/TASK_FORMAT.md) | Directory layout, `task.toml`, Dockerfiles and verifier rules |

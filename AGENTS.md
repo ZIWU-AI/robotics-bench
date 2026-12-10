@@ -37,6 +37,8 @@ Robotics-Bench evaluates AI agents on robotics tasks. Each task (a *case*) is a 
 | Document | What it covers |
 | --- | --- |
 | [GUIDANCE.md](GUIDANCE.md) | The bench, the case, the tiers and the submission path in one place |
+| [docs/ROADMAP_90_DAYS.md](docs/ROADMAP_90_DAYS.md) | First research-release plan: work IDs, roles, dependencies, milestones and acceptance evidence |
+| [docs/EVALUATION_V0_1.md](docs/EVALUATION_V0_1.md) | Proposed release contract, synthetic examples and report template; implementation is tracked separately |
 | [docs/CASE.md](docs/CASE.md) | What a case contains and the contract every online-control case meets |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Proposal, PR, checks, review, merge, GPU access |
 | [docs/TASK_TYPES.md](docs/TASK_TYPES.md) | The task types and what each one submits |
@@ -79,6 +81,11 @@ If you are an agent asked to review a task PR:
 [rubrics/task-implementation.toml](rubrics/task-implementation.toml) is the checklist the automated `/review` uses; [REVIEWING.md](REVIEWING.md) has the per-step focus.
 
 Completed Harbor trials have a separate video postprocessor (`tools/trial-video/`); see [docs/SIMULATION_VIDEOS.md](docs/SIMULATION_VIDEOS.md). New MuJoCo tasks should supply its task render hook. Preserve the scored source SHA, render before Oracle pruning, and never execute the hook beside runner credentials.
+
+The proposed research-release contract in `docs/EVALUATION_V0_1.md` does not change case admission, `task.toml`,
+binary rewards or current CI. Track release implementation in `docs/ROADMAP_90_DAYS.md`. Preserve the distinction
+between agent-online-control, agent-offline-submission and fixed-policy tracks, and never describe synthetic
+examples or historical runs with missing evidence as a conforming release.
 
 ## Platform code and task code
 
