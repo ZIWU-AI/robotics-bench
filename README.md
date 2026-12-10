@@ -30,6 +30,14 @@ own. An optional GPU tier on the bench's GPU pool will open later ([docs/LADDER.
 
 Completed rounds can publish simulation MP4s and a separate rendering status. MuJoCo task authors provide the [post-trial render hook](docs/SIMULATION_VIDEOS.md); the PR result links to the run artifacts.
 
+## Benchmark releases
+
+The [90-day plan](docs/ROADMAP_90_DAYS.md) breaks the first research release into owned roles, dependencies,
+deliverables and acceptance gates. [Evaluation Specification v0.1](docs/EVALUATION_V0_1.md) defines comparable
+tracks, frozen experiment identities, failure accounting, family-level aggregation, uncertainty and evidence.
+It is a proposed release contract with implementation tracked in the plan; current task submission and CI rules
+continue to apply. The included examples are synthetic, not benchmark results.
+
 ## Repository
 
 | Path | Content |

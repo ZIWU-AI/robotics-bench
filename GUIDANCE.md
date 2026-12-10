@@ -12,6 +12,10 @@ sense.
 
 Completed trials are followed by [video rendering](docs/SIMULATION_VIDEOS.md). Authors provide the scene-specific hook; the platform runs it in isolation and publishes the video and source/run provenance separately from the score.
 
+Research benchmark releases have a separate proposed [evaluation contract](docs/EVALUATION_V0_1.md) and
+[90-day implementation plan](docs/ROADMAP_90_DAYS.md). Release selection does not add a task difficulty threshold,
+change binary case rewards or introduce new task fields or CI requirements.
+
 ## 1. Roles
 
 | | Contributes | Does not |
@@ -160,6 +164,8 @@ reviewers.
 | Document | Content |
 |---|---|
 | [docs/CASE.md](docs/CASE.md) | The case contract: what the author brings, what the bench fixes, the success check |
+| [docs/EVALUATION_V0_1.md](docs/EVALUATION_V0_1.md) | Proposed research-release contract; implementation status and synthetic examples |
+| [docs/ROADMAP_90_DAYS.md](docs/ROADMAP_90_DAYS.md) | First 90 days: work items, roles, dependencies and acceptance evidence |
 | [tools/case-kit](tools/case-kit) | Kit, CPU gate and the complete example case |
 | [docs/TASK_FORMAT.md](docs/TASK_FORMAT.md) | `task.toml` fields and the task directory |
 | [docs/TASK_TYPES.md](docs/TASK_TYPES.md) | Online control and offline submission |

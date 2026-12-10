@@ -1,0 +1,237 @@
+{
+  "spec_version": "0.1.0",
+  "kind": "synthetic-example",
+  "release_id": "robotics-bench-v0.1-synthetic",
+  "comparison_group": {
+    "group_id": "synthetic-online-cpu-development",
+    "track": "agent-online-control",
+    "tier": "cpu",
+    "split": "development",
+    "observation_interface": "synthetic-case-public-api-v1",
+    "budget_profile_id": "synthetic-300s",
+    "adaptation_mode": "zero-shot"
+  },
+  "author": "example-author",
+  "reviewer": "example-independent-reviewer",
+  "frozen_at": "2026-12-10T09:00:00+08:00",
+  "platform_commit": "0000000000000000000000000000000000000000",
+  "budget_profile": {
+    "id": "synthetic-300s",
+    "agent_timeout_sec": 300,
+    "counted_operations": {
+      "actions": 100,
+      "observations": 100
+    },
+    "agent_resources": {
+      "cpus": 2,
+      "memory_mb": 2048,
+      "gpus": 0
+    },
+    "network_mode": "public",
+    "adaptation": {
+      "target_task_demonstrations": 0,
+      "target_training_steps": 0,
+      "permitted_setup": "Synthetic fixture: documented robot specification and public interface only."
+    },
+    "token_cap": null,
+    "token_cap_reason": "No token cap in this synthetic profile; tokens are accounting metadata.",
+    "spend_cap_usd": null,
+    "spend_cap_reason": "No model calls are made by these examples."
+  },
+  "systems": [
+    {
+      "system_id": "synthetic-system",
+      "provider": "synthetic-provider",
+      "model_id": "synthetic-model",
+      "model_revision": "synthetic-2026-12-10",
+      "rolling_alias": false,
+      "agent": {
+        "name": "synthetic-agent",
+        "revision": "0000000000000000000000000000000000000000"
+      },
+      "harness": {
+        "name": "synthetic-harness",
+        "version": "synthetic-0"
+      },
+      "container": "example.invalid/agent@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "prompt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "configuration_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "dependency_lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "generation_parameters": {
+        "temperature": 0
+      },
+      "budget_profile_id": "synthetic-300s"
+    }
+  ],
+  "families": [
+    "synthetic-push",
+    "synthetic-place"
+  ],
+  "cases": [
+    {
+      "case_id": "robotics-bench/synthetic-push-a",
+      "family_id": "synthetic-push",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "task_type": "online-control",
+      "engine": {
+        "name": "synthetic-engine",
+        "version": "synthetic-0"
+      },
+      "runtime_container": "example.invalid/world@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "robot": {
+        "id": "synthetic-gantry",
+        "gripper": "none"
+      },
+      "observation_interface": "synthetic-case-public-api-v1",
+      "action_interface": "synthetic-cartesian-api-v1",
+      "calibration_evidence": "example://calibration/synthetic-push-a",
+      "conditions": [
+        {
+          "condition_id": "development",
+          "visibility": "public",
+          "exposure": "exposure-unknown",
+          "held_out_unit": null,
+          "snapshot_ref": "example://conditions/synthetic-push-a/development",
+          "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "custodian": "example-custodian",
+          "provenance_record": "example://split-register/synthetic-push-a"
+        }
+      ]
+    },
+    {
+      "case_id": "robotics-bench/synthetic-push-b",
+      "family_id": "synthetic-push",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "task_type": "online-control",
+      "engine": {
+        "name": "synthetic-engine",
+        "version": "synthetic-0"
+      },
+      "runtime_container": "example.invalid/world@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "robot": {
+        "id": "synthetic-gantry",
+        "gripper": "none"
+      },
+      "observation_interface": "synthetic-case-public-api-v1",
+      "action_interface": "synthetic-cartesian-api-v1",
+      "calibration_evidence": "example://calibration/synthetic-push-b",
+      "conditions": [
+        {
+          "condition_id": "development",
+          "visibility": "public",
+          "exposure": "exposure-unknown",
+          "held_out_unit": null,
+          "snapshot_ref": "example://conditions/synthetic-push-b/development",
+          "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "custodian": "example-custodian",
+          "provenance_record": "example://split-register/synthetic-push-b"
+        }
+      ]
+    },
+    {
+      "case_id": "robotics-bench/synthetic-place",
+      "family_id": "synthetic-place",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "task_type": "online-control",
+      "engine": {
+        "name": "synthetic-engine",
+        "version": "synthetic-0"
+      },
+      "runtime_container": "example.invalid/world@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "robot": {
+        "id": "synthetic-gantry",
+        "gripper": "none"
+      },
+      "observation_interface": "synthetic-case-public-api-v1",
+      "action_interface": "synthetic-cartesian-api-v1",
+      "calibration_evidence": "example://calibration/synthetic-place",
+      "conditions": [
+        {
+          "condition_id": "development",
+          "visibility": "public",
+          "exposure": "exposure-unknown",
+          "held_out_unit": null,
+          "snapshot_ref": "example://conditions/synthetic-place/development",
+          "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "custodian": "example-custodian",
+          "provenance_record": "example://split-register/synthetic-place"
+        }
+      ]
+    }
+  ],
+  "sampling": {
+    "repeats_per_condition": 2,
+    "planned_slots": [
+      {
+        "slot_id": "synthetic-push-a-r1",
+        "system_id": "synthetic-system",
+        "case_id": "robotics-bench/synthetic-push-a",
+        "condition_id": "development",
+        "repeat": 1
+      },
+      {
+        "slot_id": "synthetic-push-a-r2",
+        "system_id": "synthetic-system",
+        "case_id": "robotics-bench/synthetic-push-a",
+        "condition_id": "development",
+        "repeat": 2
+      },
+      {
+        "slot_id": "synthetic-push-b-r1",
+        "system_id": "synthetic-system",
+        "case_id": "robotics-bench/synthetic-push-b",
+        "condition_id": "development",
+        "repeat": 1
+      },
+      {
+        "slot_id": "synthetic-push-b-r2",
+        "system_id": "synthetic-system",
+        "case_id": "robotics-bench/synthetic-push-b",
+        "condition_id": "development",
+        "repeat": 2
+      },
+      {
+        "slot_id": "synthetic-place-r1",
+        "system_id": "synthetic-system",
+        "case_id": "robotics-bench/synthetic-place",
+        "condition_id": "development",
+        "repeat": 1
+      },
+      {
+        "slot_id": "synthetic-place-r2",
+        "system_id": "synthetic-system",
+        "case_id": "robotics-bench/synthetic-place",
+        "condition_id": "development",
+        "repeat": 2
+      }
+    ],
+    "repetition_rationale": "Two repeats demonstrate accounting only; not a sample-size recommendation."
+  },
+  "infrastructure_policy": {
+    "max_replacements_per_slot": 1,
+    "window_end": "2026-12-10T18:00:00+08:00",
+    "classification_review": "Independent reviewer and defect evidence required."
+  },
+  "analysis": {
+    "primary_metric": "verified-binary-family-macro-percent",
+    "weighting": "equal-condition-case-family",
+    "confidence_level": 0.95,
+    "interval": "hierarchical-bootstrap-percentile",
+    "bootstrap_draws": 10000,
+    "prng_implementation": "example://analysis/not-implemented",
+    "seed": 20261210,
+    "inference_target": "Synthetic sampled families only.",
+    "missing_slots": "block-publication"
+  },
+  "claims": [
+    "Synthetic in-distribution simulation example; no generalization or transfer evidence."
+  ],
+  "evidence_policy": {
+    "index_uri": "example://evidence/index",
+    "archive_uri": "example://archive/not-provisioned",
+    "custodian": "unassigned",
+    "retention_days": 365,
+    "status": "planned",
+    "disclosure_review": "example://review/not-performed"
+  }
+}

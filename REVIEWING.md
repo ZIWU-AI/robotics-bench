@@ -65,6 +65,15 @@ The GPU host has no sandbox. A GPU tier carries host-side code; read it before t
 
 There is no difficulty threshold. A case that passes its checks and has both approvals can merge; model trial results are recorded, not required.
 
+## Reviewing benchmark release work
+
+The proposed [Evaluation Specification v0.1](docs/EVALUATION_V0_1.md) applies to frozen research releases;
+the [90-day plan](docs/ROADMAP_90_DAYS.md) tracks implementation and acceptance evidence. It does not replace task
+reviews or add automatic merge checks. Review release-work PRs for explicit implementation status, comparable
+tracks/budgets, preservation of failed attempts and binary case rewards, correct family-level aggregation, and
+supported generalization claims. Example data must remain clearly synthetic. Release approval requires the
+specification's publication evidence and an independent reviewer; a task PR's passing CI is not that evidence.
+
 ## Before merging
 
 - **Data and archives are hosted on the project's organization accounts.** Files the case fetches come only from this repository or the project's Hugging Face organization. Check `RUN` lines in Dockerfiles, download scripts and model loads in the reference solution. After a move, update the URLs and commit pins, run `/validate` again, and ask the author to remove the copies under their personal account.

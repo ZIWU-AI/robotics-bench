@@ -1,0 +1,316 @@
+{
+  "spec_version": "0.1.0",
+  "kind": "synthetic-example",
+  "release_id": "robotics-bench-v0.1-synthetic",
+  "manifest_sha256": "90bc2d58afbd3f246646ce951124f49951ffe1cc75d7b925091331c510f9b48b",
+  "attempts": [
+    {
+      "attempt_id": "synthetic-attempt-1",
+      "slot_id": "synthetic-push-a-r1",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-push-a",
+      "condition_id": "development",
+      "repeat": 1,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-1",
+      "started_at": "2026-12-10T10:00:00+08:00",
+      "finished_at": "2026-12-10T10:05:00+08:00",
+      "status": "scored",
+      "reward": 1,
+      "reason": "success",
+      "replaces_attempt_id": null,
+      "classification_review": null,
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "verifier-output",
+          "uri": "example://evidence/attempt-1",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    },
+    {
+      "attempt_id": "synthetic-attempt-2",
+      "slot_id": "synthetic-push-a-r2",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-push-a",
+      "condition_id": "development",
+      "repeat": 2,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-2",
+      "started_at": "2026-12-10T10:00:00+08:00",
+      "finished_at": "2026-12-10T10:05:00+08:00",
+      "status": "scored",
+      "reward": 1,
+      "reason": "success",
+      "replaces_attempt_id": null,
+      "classification_review": null,
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "verifier-output",
+          "uri": "example://evidence/attempt-2",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    },
+    {
+      "attempt_id": "synthetic-attempt-3",
+      "slot_id": "synthetic-push-b-r1",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-push-b",
+      "condition_id": "development",
+      "repeat": 1,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-3",
+      "started_at": "2026-12-10T10:00:00+08:00",
+      "finished_at": "2026-12-10T10:05:00+08:00",
+      "status": "scored",
+      "reward": 1,
+      "reason": "success",
+      "replaces_attempt_id": null,
+      "classification_review": null,
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "verifier-output",
+          "uri": "example://evidence/attempt-3",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    },
+    {
+      "attempt_id": "synthetic-attempt-4",
+      "slot_id": "synthetic-push-b-r2",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-push-b",
+      "condition_id": "development",
+      "repeat": 2,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-4",
+      "started_at": "2026-12-10T10:00:00+08:00",
+      "finished_at": "2026-12-10T10:05:00+08:00",
+      "status": "scored",
+      "reward": 0,
+      "reason": "agent_timeout",
+      "replaces_attempt_id": null,
+      "classification_review": null,
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "verifier-output",
+          "uri": "example://evidence/attempt-4",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    },
+    {
+      "attempt_id": "synthetic-attempt-5",
+      "slot_id": "synthetic-place-r1",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-place",
+      "condition_id": "development",
+      "repeat": 1,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-5",
+      "started_at": "2026-12-10T10:00:00+08:00",
+      "finished_at": "2026-12-10T10:05:00+08:00",
+      "status": "scored",
+      "reward": 0,
+      "reason": "task_failure",
+      "replaces_attempt_id": null,
+      "classification_review": null,
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "verifier-output",
+          "uri": "example://evidence/attempt-5",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    },
+    {
+      "attempt_id": "synthetic-attempt-6",
+      "slot_id": "synthetic-place-r2",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-place",
+      "condition_id": "development",
+      "repeat": 2,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-6",
+      "started_at": "2026-12-10T10:00:00+08:00",
+      "finished_at": "2026-12-10T10:05:00+08:00",
+      "status": "invalid_infrastructure",
+      "reward": null,
+      "reason": "runner_storage_unavailable",
+      "replaces_attempt_id": null,
+      "classification_review": {
+        "reviewer": "example-independent-reviewer",
+        "evidence": "example://defects/storage-unavailable",
+        "rationale": "Synthetic fixture: runner storage unavailable before an agent started."
+      },
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "infrastructure-error",
+          "uri": "example://evidence/attempt-6",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    },
+    {
+      "attempt_id": "synthetic-attempt-7",
+      "slot_id": "synthetic-place-r2",
+      "system_id": "synthetic-system",
+      "case_id": "robotics-bench/synthetic-place",
+      "condition_id": "development",
+      "repeat": 2,
+      "task_commit": "0000000000000000000000000000000000000000",
+      "platform_commit": "0000000000000000000000000000000000000000",
+      "run_id": "synthetic-run",
+      "trial_id": "synthetic-trial-7",
+      "started_at": "2026-12-10T11:00:00+08:00",
+      "finished_at": "2026-12-10T11:05:00+08:00",
+      "status": "scored",
+      "reward": 0,
+      "reason": "task_failure",
+      "replaces_attempt_id": "synthetic-attempt-6",
+      "classification_review": null,
+      "usage": {
+        "agent_wall_time_sec": null,
+        "token_usage": null,
+        "cost_usd": null,
+        "unavailable_reason": "Synthetic fixture; no timing, model calls or prices were measured."
+      },
+      "artifacts": [
+        {
+          "role": "verifier-output",
+          "uri": "example://evidence/attempt-7",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "access": "restricted",
+          "custodian": "example-custodian",
+          "retention_days": 365
+        }
+      ],
+      "video": {
+        "status": "not_attempted",
+        "mode": null,
+        "reason": "Synthetic fixture; no simulation was run."
+      }
+    }
+  ],
+  "expected_accounting": {
+    "planned_slots": 6,
+    "recorded_attempts": 7,
+    "infrastructure_invalid_attempts": 1,
+    "replacement_attempts": 1,
+    "scored_slots": 6,
+    "successes": 3,
+    "family_scores": {
+      "synthetic-push": 0.75,
+      "synthetic-place": 0.0
+    },
+    "primary_success_percent": 37.5,
+    "pooled_attempt_success_percent_diagnostic_only": 50.0,
+    "confidence_interval": null,
+    "confidence_interval_reason": "No analysis implementation executed; synthetic arithmetic only.",
+    "publication_ready": false
+  }
+}
