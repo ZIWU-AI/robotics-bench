@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:robotics-bench:evaluation:0.1.0:common",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^robotics-bench/[a-z0-9][a-z0-9-]*$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "image": {
+      "type": "string",
+      "pattern": "^[^\\s@]+@sha256:[a-f0-9]{64}$"
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "track": {
+      "enum": [
+        "agent-online-control",
+        "agent-offline-submission",
+        "fixed-policy-control"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "cpu",
+        "gpu"
+      ]
+    },
+    "adaptation_mode": {
+      "enum": [
+        "zero-shot",
+        "budgeted-adaptation"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+        },
+        "end": {
+          "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "uri": {
+          "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/uri"
+        },
+        "sha256": {
+          "$ref": "urn:robotics-bench:evaluation:0.1.0:common#/$defs/digest"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "access": {
+          "enum": [
+            "public",
+            "restricted"
+          ]
+        },
+        "custodian": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "role",
+        "uri",
+        "sha256",
+        "media_type",
+        "access",
+        "custodian",
+        "retention_days"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

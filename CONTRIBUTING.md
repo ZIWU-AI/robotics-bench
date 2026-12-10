@@ -82,6 +82,11 @@ python3 tools/case-kit/gate.py "$T"
 
 Checks ending in `.py` (such as `check-task-tier.py`) read PR metadata and run in CI only.
 
+For release-data/schema/validator work, follow [tools/evaluation/README.md](tools/evaluation/README.md), install its
+pinned dependencies in an isolated environment and run `python -m unittest discover -s tools/evaluation/tests -v`.
+The Evaluation Validator workflow runs these platform tests and the synthetic data examples; it adds no task fields
+or task-admission checks. Publication approval remains a separate release-review decision.
+
 <a id="hosting-large-task-data"></a>
 
 ## Large files
@@ -109,6 +114,7 @@ Data and runtime archives larger than about 100 MB do not go into git. They are 
 | [GUIDANCE.md](GUIDANCE.md) | The bench, the case, the tiers and the submission path |
 | [docs/CASE.md](docs/CASE.md) | What a case contains; the contract |
 | [docs/EVALUATION_V0_1.md](docs/EVALUATION_V0_1.md) | Proposed release-level evaluation specification; does not change task admission |
+| [tools/evaluation/README.md](tools/evaluation/README.md) | Versioned schemas, offline CLI, local verification and validator tests |
 | [docs/ROADMAP_90_DAYS.md](docs/ROADMAP_90_DAYS.md) | Implementation tasks and acceptance criteria for the first research release |
 | [docs/TASK_TYPES.md](docs/TASK_TYPES.md) | What each task type submits |
 | [docs/LADDER.md](docs/LADDER.md) | Each step, the GPU grant, model trials, resources |

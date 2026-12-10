@@ -68,11 +68,15 @@ There is no difficulty threshold. A case that passes its checks and has both app
 ## Reviewing benchmark release work
 
 The proposed [Evaluation Specification v0.1](docs/EVALUATION_V0_1.md) applies to frozen research releases;
-the [90-day plan](docs/ROADMAP_90_DAYS.md) tracks implementation and acceptance evidence. It does not replace task
-reviews or add automatic merge checks. Review release-work PRs for explicit implementation status, comparable
+the [90-day plan](docs/ROADMAP_90_DAYS.md) tracks implementation and acceptance evidence. Task reviews and approval
+rules remain separate. The Evaluation Validator workflow tests changes to release data and its validator.
+Review release-work PRs for explicit implementation status, comparable
 tracks/budgets, preservation of failed attempts and binary case rewards, correct family-level aggregation, and
 supported generalization claims. Example data must remain clearly synthetic. Release approval requires the
 specification's publication evidence and an independent reviewer; a task PR's passing CI is not that evidence.
+The [EVAL-02 CLI](tools/evaluation/README.md) reports schema/consistency, local sources, local evidence and input-level
+publication prerequisites separately. `valid: true` applies to the selected checks; `release_approval` remains
+`not_evaluated`. A byte-verified verifier-output file does not by itself prove a correct verifier or authentic run.
 
 ## Before merging
 

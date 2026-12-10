@@ -14,7 +14,9 @@ Completed trials are followed by [video rendering](docs/SIMULATION_VIDEOS.md). A
 
 Research benchmark releases have a separate proposed [evaluation contract](docs/EVALUATION_V0_1.md) and
 [90-day implementation plan](docs/ROADMAP_90_DAYS.md). Release selection does not add a task difficulty threshold,
-change binary case rewards or introduce new task fields or CI requirements.
+change binary case rewards or introduce new task fields or case-admission CI requirements.
+Release-work contributors can use the [offline data validator](tools/evaluation/README.md); its platform tests are
+separate from task-admission checks and do not constitute release approval.
 
 ## 1. Roles
 
@@ -165,6 +167,7 @@ reviewers.
 |---|---|
 | [docs/CASE.md](docs/CASE.md) | The case contract: what the author brings, what the bench fixes, the success check |
 | [docs/EVALUATION_V0_1.md](docs/EVALUATION_V0_1.md) | Proposed research-release contract; implementation status and synthetic examples |
+| [tools/evaluation/README.md](tools/evaluation/README.md) | Release data formats, validator commands, verification scope and tests |
 | [docs/ROADMAP_90_DAYS.md](docs/ROADMAP_90_DAYS.md) | First 90 days: work items, roles, dependencies and acceptance evidence |
 | [tools/case-kit](tools/case-kit) | Kit, CPU gate and the complete example case |
 | [docs/TASK_FORMAT.md](docs/TASK_FORMAT.md) | `task.toml` fields and the task directory |
